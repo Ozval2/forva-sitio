@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FORVA · Piezas de gran formato para jardines y terrazas</title>
+<meta name="claude:search" content="Sitio de FORVA, marca ecuatoriana de macetas y piezas de fibrocemento de gran formato hechas a mano en Guachapala, Azuay. La portada muestra el nombre centrado y una galería de modelos 3D que giran sobre su eje, de tres en tres, con el nombre y las medidas al pasar el cursor. Incluye las cinco líneas de acabado, el taller y el contacto. Es el sitio de producto de una línea de FORA Arquitectura del Paisaje.">
+<meta name="description" content="Piezas de fibrocemento de gran formato, hechas a mano en Guachapala, Ecuador. Una línea de FORA Arquitectura del Paisaje.">
+<meta property="og:title" content="FORVA · Piezas para jardín">
+<meta property="og:description" content="Piezas de fibrocemento de gran formato, hechas a mano en Guachapala, Ecuador.">
+<meta property="og:image" content="fotos/set-veneza.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg">
+<script>self.ModelViewerElement={meshoptDecoderLocation:"js/meshopt_decoder.js"}</script>
+<style>
+@font-face{font-family:Jost;font-weight:200;font-display:swap;src:url(fuentes/jost-latin-200-normal.woff2) format('woff2')}
+@font-face{font-family:Jost;font-weight:300;font-display:swap;src:url(fuentes/jost-latin-300-normal.woff2) format('woff2')}
+@font-face{font-family:Jost;font-weight:400;font-display:swap;src:url(fuentes/jost-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Mono;font-weight:400;font-display:swap;src:url(fuentes/ibm-plex-mono-latin-400-normal.woff2) format('woff2')}
+:root{--tinta:#231F20;--hueso:#F4EFE4;--arena:#A28766;--rojo:#CB4026;--rojo-pintura:#A8241A;--suave:#CFC4B2;--tenue:#8A7E72;--linea:rgba(244,239,228,.16)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--tinta);color:var(--hueso);font-family:Jost,system-ui,sans-serif;font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:1px solid var(--rojo);outline-offset:4px}
+img{display:block;max-width:100%}
+.et{font-family:Mono,monospace;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--tenue)}
+.envoltura{max-width:1180px;margin:0 auto;padding:0 24px}
+.vv{display:inline-block;height:.72em;width:.605em;vertical-align:baseline}
+.vv svg{display:block;width:100%;height:100%;overflow:visible}
+.vv path{fill:none;stroke:currentColor;stroke-width:4.6;stroke-linejoin:miter}
+.marca{font-weight:200;letter-spacing:.09em;padding-left:.09em;line-height:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- ===== la marca, sola y centrada ===== -->
+<style>
+.cabecera{text-align:center;padding:clamp(54px,9vh,104px) 24px clamp(28px,4vh,44px)}
+.cabecera .marca{font-size:clamp(46px,8.5vw,112px);display:inline-block;perspective:900px}
+.cabecera .bajo{font-family:Mono,monospace;font-size:11px;letter-spacing:.52em;padding-left:.52em;color:var(--tenue);margin-top:18px}
+.marca .l{display:inline-block}
+/* la entrada sólo existe cuando el guion la enciende: sin él, la marca se ve entera */
+/* La V nace en el centro y gira. Al tomar su sitio, las letras salen de dentro
+   de ella hacia los dos lados: primero las vecinas, luego las de afuera.
+   --off (cuánto se corre la palabra) y --dx (de dónde sale cada letra) salen de las
+   anchuras de la letra, medidas en la tipografía. */
+.marca{--off:-.6505em}
+.marca .l1{--dx:2.079em}.marca .l2{--dx:1.367em}.marca .l3{--dx:.64em}.marca .l5{--dx:-.7015em}
+.entrada .marca{animation:colocar 1.1s cubic-bezier(.33,0,.08,1) 1.15s both}
+.entrada .l{animation:brotar .9s cubic-bezier(.33,0,.08,1) both}
+.entrada .l3{animation-delay:1.24s}.entrada .l5{animation-delay:1.24s}
+.entrada .l2{animation-delay:1.36s}.entrada .l1{animation-delay:1.48s}
+.entrada .vv{transform-style:preserve-3d;animation:gira 1.15s cubic-bezier(.42,0,.16,1) both}
+.entrada .bajo{opacity:0;animation:asomar .9s ease 2.25s forwards}
+@keyframes gira{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
+@keyframes colocar{from{transform:translateX(var(--off,0))}to{transform:none}}
+@keyframes brotar{from{opacity:0;transform:translateX(var(--dx,0)) scale(.82)}
+                  to{opacity:1;transform:none}}
+@keyframes asomar{from{opacity:0}to{opacity:1}}
+/* La apertura: la marca ocupa la pantalla, gira, y recién entonces sube
+   y aparece lo demás. */
+body.abriendo{overflow:hidden}
+body.abriendo .cabecera{min-height:100svh;display:flex;flex-direction:column;justify-content:center;
+  animation:asentar 1.2s cubic-bezier(.33,0,.08,1) 3.15s forwards}
+body.abriendo .cabecera ~ *{opacity:0;animation:asomar .85s ease 3.75s forwards}
+@keyframes asentar{to{min-height:0}}
+</style>
+<header class="cabecera" id="cabecera">
+  <h1><span class="marca" id="marca"><span class="l l1">F</span><span class="l l2">O</span><span class="l l3">R</span><span class="vv" role="img" aria-label="V" style="color:var(--rojo)"><svg viewBox="0 0 84 100"><path d="M 3 2 L 30 95 L 54 95 L 81 2"/></svg></span><span class="l l5">A</span></span></h1>
+  <p class="bajo">PIEZAS QUE HABITAN EL PAISAJE</p>
+</header>
+
+<!-- ===== la galería: tres piezas girando ===== -->
+<style>
+.galeria{position:relative;padding:0 0 clamp(40px,6vh,72px)}
+.pista{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 2*var(--hueco))/3);gap:var(--hueco);
+  --hueco:clamp(34px,6vw,104px);align-items:end;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
+  padding:0 max(24px,calc((100vw - 1180px)/2));scroll-padding-left:max(24px,calc((100vw - 1180px)/2))}
+.pista::-webkit-scrollbar{display:none}
+.hueco{min-width:0}
+.pieza{min-width:0;scroll-snap-align:center;position:relative;display:flex;flex-direction:column;justify-content:flex-end}
+.pieza .marco{width:100%;aspect-ratio:calc(.75 / var(--vis,1));overflow:hidden}
+.pieza model-viewer{width:100%;aspect-ratio:.75;height:auto;display:block;background:transparent;
+  --poster-color:transparent;--progress-bar-color:transparent;--progress-bar-height:0}
+.pieza .rotulo{text-align:center;margin-top:10px;opacity:0;transform:translateY(5px);
+  transition:opacity .45s ease,transform .45s ease;pointer-events:none}
+.pieza:hover .rotulo,.pieza:focus-within .rotulo{opacity:1;transform:none}
+.rotulo .n{font-size:17px;letter-spacing:.02em;display:block}
+.rotulo .m{font-family:Mono,monospace;font-size:11px;letter-spacing:.08em;color:var(--tenue);display:block;margin-top:3px}
+/* sin cursor —móvil y tableta— el rótulo vive siempre visible */
+@media (hover:none),(pointer:coarse){.pieza .rotulo{opacity:1;transform:none}}
+.mandos{display:flex;justify-content:center;align-items:center;gap:26px;margin-top:clamp(20px,3vh,34px)}
+.mandos button{background:none;border:0;color:var(--tenue);font-family:Mono,monospace;font-size:11px;
+  letter-spacing:.24em;text-transform:uppercase;padding:9px 2px;cursor:pointer;
+  border-bottom:1px solid transparent;transition:color .3s,border-color .3s}
+.mandos button:hover:not(:disabled){color:var(--hueso);border-color:var(--linea)}
+.mandos button:disabled{opacity:.3;cursor:default}
+.mandos .cuenta{font-family:Mono,monospace;font-size:11px;letter-spacing:.14em;color:var(--tenue);min-width:5.5em;text-align:center}
+@media(max-width:860px){.pista{grid-auto-columns:calc((100% - var(--hueco))/2)}}
+@media(max-width:560px){.pista{grid-auto-columns:82%}}
+</style>
+<section class="galeria" aria-labelledby="t-galeria">
+  <h2 id="t-galeria" class="et" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Las piezas</h2>
+  <div class="pista" id="pista" tabindex="0" role="group" aria-label="Las piezas, girando. Usa las flechas izquierda y derecha."></div>
+  <div class="mandos">
+    <button type="button" id="prev" aria-label="Tres piezas anteriores">Anteriores</button>
+    <span class="cuenta" id="cuenta" aria-live="polite"></span>
+    <button type="button" id="sig" aria-label="Tres piezas siguientes">Siguientes</button>
+  </div>
+</section>
+
+<!-- ===== el origen ===== -->
+<style>
+.origen{padding:clamp(64px,10vh,120px) 0 0;display:grid;grid-template-columns:1.05fr .95fr;
+  gap:clamp(28px,5vw,72px);align-items:center}
+.origen h2{font-weight:200;font-size:clamp(26px,3.2vw,40px);line-height:1.2}
+.origen h2 em{font-style:normal;color:var(--rojo)}
+.tiempos{margin-top:34px;display:grid;gap:26px;max-width:34em}
+.tiempo h3{font-family:Mono,monospace;font-size:10px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--rojo);font-weight:400}
+.tiempo p{color:var(--suave);font-size:clamp(15px,1.3vw,17px);margin-top:9px}
+.foto{position:relative;overflow:hidden;background:#2A241E}
+.foto img{width:100%;height:clamp(340px,54vh,540px);object-fit:cover;object-position:50% 55%}
+.pie-foto{position:absolute;left:0;bottom:0;background:var(--tinta);padding:7px 12px}
+@media(max-width:860px){.origen{grid-template-columns:1fr;gap:32px}.foto img{height:min(104vw,480px)}}
+</style>
+<div class="envoltura">
+  <section class="origen" id="origen" aria-labelledby="t-origen">
+    <div>
+      <p class="et">El origen</p>
+      <h2 id="t-origen">Empezamos haciendo <em>la maceta que nos faltaba</em>.</h2>
+      <div class="tiempos">
+        <div class="tiempo">
+          <h3>De dónde viene</h3>
+          <p>FORVA nació dentro de FORA. Diseñando jardines en Cuenca nos topábamos siempre con lo
+          mismo: la pieza grande no existía, o llegaba de afuera, cara y ajena al lugar donde iba a
+          vivir. Así que la hicimos nosotros, para nuestros propios proyectos, antes de que fuera
+          una marca.</p>
+        </div>
+        <div class="tiempo">
+          <h3>Dónde estamos</h3>
+          <p>El taller está en Guachapala, Azuay, dentro de los viveros. Cada pieza se moldea a mano,
+          una a la vez, en fibrocemento: se arma el molde, se talla el relieve, se cura al aire y se
+          sella por dentro. Quince formas, hasta tres medidas cada una y cinco acabados con nombres
+          de aquí.</p>
+        </div>
+        <div class="tiempo">
+          <h3>A dónde vamos</h3>
+          <p>Que una pieza se reconozca de lejos, sin leer el nombre, por su forma y su textura. Y
+          que salga del jardín propio: a terrazas, hoteles, plazas y casas que no son nuestras.</p>
+        </div>
+      </div>
+      <p class="et" style="margin-top:30px;line-height:2.2">Medidas en centímetros, tolerancia ±1 cm</p>
+    </div>
+    <div class="foto">
+      <img src="fotos/set-veneza.jpg" alt="Set Veneza: tres piezas de fibrocemento en el taller de Guachapala" width="1200" height="1600" loading="lazy">
+      <span class="pie-foto et">Set Veneza · P · M · G</span>
+    </div>
+  </section>
+</div>
+
+<!-- ===== el catálogo ===== -->
+<style>
+.puerta{padding:clamp(72px,12vh,140px) 0 0}
+.puerta h2{font-weight:200;font-size:clamp(24px,2.8vw,34px);line-height:1.25;margin-top:14px}
+.bajada{color:var(--suave);font-size:15px;max-width:40em;margin-top:20px}
+.entrar{display:inline-flex;align-items:center;gap:12px;margin-top:34px;padding:15px 30px;
+  border:1px solid var(--linea);color:var(--hueso);font-size:15px;
+  transition:border-color .3s,background .3s,color .3s}
+.entrar:hover{background:var(--hueso);color:var(--tinta);border-color:var(--hueso)}
+.entrar .flecha{font-family:Mono,monospace}
+</style>
+<div class="envoltura">
+  <section class="puerta" id="catalogo" aria-labelledby="t-catalogo">
+    <p class="et">El catálogo</p>
+    <h2 id="t-catalogo">Las quince formas, con su acabado y a escala real.</h2>
+    <p class="bajada">Cada forma se encarga en el acabado que elijas: Pavona, Yagual, Jubones,
+      Narrío o Vitrificado. En el catálogo las ves con el acabado puesto, armas el conjunto y lo
+      miras en tu propio espacio con la cámara del celular.</p>
+    <a class="entrar" href="catalogo/index.html">Ver el catálogo <span class="flecha">→</span></a>
+  </section>
+</div>
+
+<!-- ===== contacto y pie ===== -->
+<style>
+.contacto{background:var(--rojo-pintura);margin-top:clamp(72px,12vh,140px);padding:clamp(44px,7vw,76px) 0}
+.contacto .et{color:#E8CFC4}
+.contacto h2{color:#FFF;font-weight:200;font-size:clamp(24px,2.8vw,34px);margin-top:14px}
+.vias{display:flex;gap:44px;flex-wrap:wrap;margin-top:28px}
+.vias a{font-size:17px;color:#FFF;border-bottom:1px solid rgba(255,255,255,.4);padding-bottom:3px;transition:border-color .3s}
+.vias a:hover{border-color:#FFF}
+footer{padding:40px 0 52px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer .madre{font-family:Mono,monospace;font-size:11px;letter-spacing:.14em;color:var(--tenue)}
+footer .madre a{border-bottom:1px solid var(--linea);padding-bottom:2px}
+footer .madre a:hover{color:var(--hueso)}
+</style>
+<section class="contacto" id="contacto">
+  <div class="envoltura">
+    <p class="et">Contacto</p>
+    <h2>Para encargar una pieza, escríbenos.</h2>
+    <div class="vias">
+      <a href="mailto:contacto@forva.ec">contacto@forva.ec</a>
+      <a href="https://www.instagram.com/forva.ec/" rel="noopener">@forva.ec</a>
+    </div>
+  </div>
+</section>
+
+<div class="envoltura">
+  <footer>
+    <span class="marca" style="font-size:19px;color:var(--tenue)">FOR<span class="vv" role="img" aria-label="V"><svg viewBox="0 0 84 100"><path d="M 3 2 L 30 95 L 54 95 L 81 2"/></svg></span>A</span>
+    <span class="madre">Una línea de <a href="https://forapaisaje.com" rel="noopener">FORA Arquitectura del Paisaje</a></span>
+  </footer>
+</div>
+
+<script type="module" src="js/model-viewer.min.js"></script>
+<script>
+// Las trece formas, en la talla grande. Ø máximo × alto total, en cm.
+const PIEZAS = [
+  ['Granada G', 'maceta-granada-g-fibrocemento.glb', [['', 70, 170]]],
+  ['Organe', 'organe_g_fibrocemento.glb', [['M', 53.5, 100], ['G', 69, 130]]],
+  ['Italia', 'maceta-italia-g.glb', [['P', 50, 60], ['M', 70, 80], ['G', 80, 100]]],
+  ['Fonte Egipcio', 'fonte-egipcio.glb', [['', 76, 100]]],
+  ['Sevilha G', 'sevilha-G.glb', [['', 80, 93]]],
+  ['Sevilha M', 'sevilha-M.glb', [['', 50, 84]]],
+  ['Lilian', 'maceta-lilian-fibrocemento.glb', [['', 49, 88]]],
+  ['Egipto', 'maceta-egipto.glb', [['', 80, 85]]],
+  ['Granada M', 'maceta-granada-fibrocemento.glb', [['', 56, 73]]],
+  ['Dubai', 'maceta_dubai_G.glb', [['M', 50, 54], ['G', 61, 75]]],
+  ['Moscou', 'moscou.glb', [['', 59, 73]]],
+  ['Jarro', 'jarro-g-fibrocemento.glb', [['', 50, 72]]],
+  ['Veneza', 'maceta_veneza_G.glb', [['P', 33, 42], ['M', 43, 58], ['G', 56, 70]]],
+  ['Ipe', 'maceta-fibrocemento-G.glb', [['P', 27, 40], ['M', 35, 50], ['G', 44, 61.5]]],
+  ['Bacia', 'vaso-bacia-100x40.glb', [['', 100, 40]]]
+];
+// Ritmos y ángulos de arranque distintos, para que la fila no gire en bloque.
+// Ángulos de arranque distintos: la fila nunca queda alineada.
+const ANGULO = [0, 48, 96, 150, 205, 262, 310];
+// Cada modelo trae su plato debajo. Esto es dónde termina la maceta, medido
+// sobre el encuadre real, en fracción de la altura de la caja.
+const VIS = [.956,.958,.963,.924,.898,.975,.968,.919,.931,.938,.951,.975,.942,.942,.704];
+const cm = n => String(n).replace('.', ',');
+const medidas = s => s.map(([k, d, h]) => (k ? k + ' ' : '') + cm(d) + ' × ' + cm(h)).join('  ·  ') + ' cm';
+const pista = document.getElementById('pista');
+
+pista.innerHTML = '<div class="hueco" aria-hidden="true"></div>' + PIEZAS.map(([n, m, s], i) => `
+  <figure class="pieza" style="--vis:${VIS[i]}">
+    <div class="marco"><model-viewer src="catalogo/modelos/${m}" alt="${n}, pieza de fibrocemento. ${medidas(s)}"
+      auto-rotate auto-rotate-delay="0" rotation-per-second="0deg"
+      interaction-prompt="none" disable-zoom disable-tap disable-pan
+      loading="${i < 4 ? 'eager' : 'lazy'}" camera-orbit="${ANGULO[i % ANGULO.length]}deg 76deg auto"
+      shadow-intensity="0" exposure="1.06" environment-image="neutral"></model-viewer></div>
+    <figcaption class="rotulo"><span class="n">${n}</span><span class="m">${medidas(s)}</span></figcaption>
+  </figure>`).join('') + '<div class="hueco" aria-hidden="true"></div>';
+
+const figs = [...pista.querySelectorAll('.pieza')];
+const prev = document.getElementById('prev'), sig = document.getElementById('sig'), cuenta = document.getElementById('cuenta');
+const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let actual = 0;
+
+// Gira solo la del centro. Todas llevan auto-rotate para que el encuadre sea
+// el mismo esté quieta o girando; lo que cambia es la velocidad.
+let cual = -1;
+function girarCentro() {
+  if (cual === actual) return;
+  cual = actual;
+  figs.forEach((f, k) => {
+    const mv = f.querySelector('model-viewer');
+    if (mv) mv.setAttribute('rotation-per-second', k === actual && !quieto ? '10deg' : '0deg');
+  });
+}
+
+function centrar(i, suave = true) {
+  actual = Math.max(0, Math.min(figs.length - 1, i));
+  figs[actual].scrollIntoView({ behavior: suave && !quieto ? 'smooth' : 'auto', inline: 'center', block: 'nearest' });
+  pintarMandos();
+}
+
+function pintarMandos() {
+  cuenta.textContent = `${actual + 1} de ${figs.length}`;
+  girarCentro();
+  prev.disabled = actual <= 0;
+  sig.disabled = actual >= figs.length - 1;
+}
+
+// Cuál quedó en el centro después de arrastrar con el dedo o el trackpad.
+function leerCentro() {
+  const eje = pista.getBoundingClientRect().left + pista.clientWidth / 2;
+  let mejor = 0, dmin = Infinity;
+  figs.forEach((f, i) => {
+    const r = f.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - eje);
+    if (d < dmin) { dmin = d; mejor = i; }
+  });
+  if (mejor !== actual) { actual = mejor; pintarMandos(); }
+}
+
+// Avance solo: cada pieza pasa unos segundos por el centro.
+let reloj = 0;
+const parar = () => clearInterval(reloj);
+const andar = () => {
+  if (quieto) return;
+  parar();
+  reloj = setInterval(() => centrar(actual + 1 >= figs.length ? 0 : actual + 1), 5500);
+};
+const retomar = () => { parar(); setTimeout(andar, 9000); };
+
+prev.addEventListener('click', () => { centrar(actual - 1); retomar(); });
+sig.addEventListener('click', () => { centrar(actual + 1); retomar(); });
+pista.addEventListener('pointerenter', parar);
+pista.addEventListener('pointerleave', andar);
+pista.addEventListener('focusin', parar);
+pista.addEventListener('scroll', () => { clearTimeout(pista._t); pista._t = setTimeout(leerCentro, 110); }, { passive: true });
+pista.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') { e.preventDefault(); centrar(actual + 1); retomar(); }
+  if (e.key === 'ArrowLeft')  { e.preventDefault(); centrar(actual - 1); retomar(); }
+});
+addEventListener('resize', () => centrar(actual, false));
+centrar(0, false);
+
+// La entrada: una sola vez por visitante, y nunca si el sistema pide menos movimiento.
+(function entrada() {
+  const menos = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const forzar = location.search.includes('intro');   // forva.ec/?intro la repite
+  let vista = false;
+  try { vista = localStorage.getItem('forva:entrada') === '1'; } catch (e) {}
+  const cab0 = document.getElementById('cabecera'), marca0 = document.getElementById('marca');
+  if (menos || (vista && !forzar)) {
+    marca0.addEventListener('click', () => {
+      cab0.classList.remove('entrada'); void cab0.offsetWidth; cab0.classList.add('entrada');
+    });
+    andar();
+    return;
+  }
+  const cab = document.getElementById('cabecera'), marca = document.getElementById('marca');
+  const correr = () => { cab.classList.remove('entrada'); void cab.offsetWidth; cab.classList.add('entrada'); };
+  correr();
+  document.body.classList.add('abriendo');
+  setTimeout(() => { document.body.classList.remove('abriendo'); andar(); }, 4700);
+  try { localStorage.setItem('forva:entrada', '1'); } catch (e) {}
+  // Tocar el nombre la repite, siempre.
+  marca.addEventListener('click', correr);
+})();
+
+// La exportación a Markdown se lleva el catálogo completo, no solo lo visible.
+addEventListener('claude:export', e => e.detail.setRows('#pista',
+  PIEZAS.map(([n, , d, h]) => ({ Pieza: n, 'Ø máximo': cm(d) + ' cm', Alto: cm(h) + ' cm' }))));
+</script>
+
+</body>
+</html>

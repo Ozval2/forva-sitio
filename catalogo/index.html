@@ -1,0 +1,1245 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>El catálogo · FORVA</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#231F20">
+<style>
+@font-face{font-family:Jost;font-weight:200;font-display:swap;src:url(../fuentes/jost-latin-200-normal.woff2) format('woff2')}
+@font-face{font-family:Jost;font-weight:300;font-display:swap;src:url(../fuentes/jost-latin-300-normal.woff2) format('woff2')}
+@font-face{font-family:Jost;font-weight:400;font-display:swap;src:url(../fuentes/jost-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Mono;font-weight:400;font-display:swap;src:url(../fuentes/ibm-plex-mono-latin-400-normal.woff2) format('woff2')}
+</style>
+<style>
+/* Identidad FORVA: la tinta y el hueso de FORA, el rojo del taller, Jost liviana.
+   Un solo tema oscuro, elegido a propósito para que las piezas resalten como en una galería. */
+:root{
+  --fondo:#231F20; --plano:rgba(244,239,228,.035); --elev:rgba(244,239,228,.07); --linea:rgba(244,239,228,.12); --linea-2:rgba(244,239,228,.24);
+  --claro:#F4EFE4; --suave:rgba(244,239,228,.64); --tenue:rgba(244,239,228,.44);
+  --acento:#CB4026; --acento-suave:rgba(203,64,38,.16);
+  --f:Jost,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --nav-h:66px; color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{background:var(--fondo)}
+body{color:var(--claro);font-family:var(--f);font-weight:300;font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;
+  padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px));
+  padding-block:0 calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 28px)}
+html::after{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--fondo)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:1px solid var(--acento);outline-offset:3px}
+.app{max-width:1120px;margin:0 auto}
+img{max-width:100%}
+
+/* Cabecera */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--fondo);display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:18px;border-bottom:1px solid var(--linea)}
+.brand{display:flex;align-items:center;gap:14px;min-width:0;color:var(--claro);text-decoration:none}
+.brand .sim{width:26px;height:26px;flex:0 0 auto}
+.brand .nom{height:22px;width:auto;display:block}
+.brand .sec{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--tenue);padding-left:14px;border-left:1px solid var(--linea-2)}
+.top .count{font-size:12px;letter-spacing:.06em;color:var(--suave);white-space:nowrap}
+@media (max-width:520px){.top .count{display:none}.brand .sec{display:none}}
+
+h1,h2,h3{margin:0;font-weight:300;text-wrap:balance}
+h1{font-size:clamp(32px,6.4vw,52px);line-height:1.08;letter-spacing:-.01em}
+h2{font-size:24px;line-height:1.2}
+h3{font-size:11px;font-weight:400;letter-spacing:.2em;text-transform:uppercase;color:var(--tenue)}
+p{margin:0}
+.lede{color:var(--suave);max-width:52ch;font-size:16px}
+.mono{font-family:Mono,monospace;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.view{display:flex;flex-direction:column;gap:28px;padding-top:36px}
+.view[hidden]{display:none!important}
+.head{display:flex;flex-direction:column;gap:12px}
+.eyebrow{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--acento)}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 22px;border-radius:2px;border:1px solid var(--linea-2);background:transparent;font-weight:400;font-size:14px;letter-spacing:.06em;cursor:pointer;text-decoration:none;color:var(--claro);transition:background .18s,border-color .18s,color .18s}
+.btn:hover{border-color:var(--claro)}
+.btn.primary{background:var(--claro);border-color:var(--claro);color:var(--fondo)}
+.btn.primary:hover{background:var(--acento);border-color:var(--acento)}
+.btn.small{min-height:36px;padding:0 14px;font-size:13px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.link{background:none;border:0;padding:0;color:var(--suave);font-size:13px;letter-spacing:.08em;cursor:pointer}
+.link:hover{color:var(--claro)}
+
+/* Filtros */
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--linea);background:transparent;border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13px;letter-spacing:.04em;color:var(--suave)}
+.chip:hover{color:var(--claro);border-color:var(--linea-2)}
+.chip[aria-pressed="true"]{background:var(--claro);color:var(--fondo);border-color:var(--claro)}
+
+/* Catálogo */
+.coleccion{display:flex;flex-direction:column;gap:14px}
+.coleccion + .coleccion{padding-top:8px}
+.col-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--linea);padding-bottom:10px}
+.col-head h2{font-size:22px}
+.col-head span{font-size:12px;letter-spacing:.06em;color:var(--tenue);white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (min-width:720px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+@media (min-width:1000px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.card{display:flex;flex-direction:column;background:var(--plano);border:1px solid transparent;border-radius:3px;overflow:hidden;cursor:pointer;text-align:left;padding:0;color:var(--claro);transition:border-color .2s}
+.card:hover{border-color:var(--linea-2)}
+.card .ph{aspect-ratio:4/5;max-width:100%;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 85%,rgba(244,239,228,.07),transparent 65%)}
+.card .ph img{width:88%;height:88%;object-fit:contain}
+.card .meta{display:flex;flex-direction:column;gap:3px;padding:12px 14px 16px;border-top:1px solid var(--linea)}
+.card .nm{font-size:18px;font-weight:400}
+.card .ms{font-size:12px;color:var(--suave);font-variant-numeric:tabular-nums}
+.card .pr{font-size:13px;color:var(--claro);margin-top:6px;letter-spacing:.02em}
+.card .set{align-self:flex-start;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--acento);margin-top:4px}
+
+/* Configurador */
+.cfg{display:grid;gap:24px}
+@media (min-width:900px){.cfg{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start;gap:40px}.cfg .stage{position:sticky;top:84px}}
+.stage{display:flex;flex-direction:column;gap:10px;min-width:0}
+.viewer{position:relative;width:100%;aspect-ratio:1/1;max-width:100%;max-height:72vh;background:radial-gradient(ellipse at 50% 80%,rgba(244,239,228,.06),transparent 70%);border-radius:3px;overflow:hidden}
+model-viewer{width:100%;height:100%;--poster-color:transparent;background:transparent}
+.viewer .busy{position:absolute;right:14px;bottom:14px;font-size:11px;letter-spacing:.1em;color:var(--suave)}
+.viewer .dims{position:absolute;left:14px;top:14px;font-size:12px;letter-spacing:.06em;color:var(--claro);background:rgba(35,31,32,.6);padding:5px 10px;border-radius:2px;font-variant-numeric:tabular-nums}
+.hint{font-size:13px;color:var(--tenue)}
+.fin-desc{margin:12px 0 0;color:var(--claro);opacity:.85}.fin-desc b{font-weight:400}
+.fin-nota{margin:8px 0 0;font-size:12px;line-height:1.55}
+.panel{display:flex;flex-direction:column;gap:26px;min-width:0}
+.block{display:flex;flex-direction:column;gap:12px}
+.block h3 b{font-weight:400;color:var(--claro);letter-spacing:.04em;text-transform:none;font-size:13px}
+.sizes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.opt{border:1px solid var(--linea);background:transparent;border-radius:2px;padding:12px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:2px;min-width:0;color:var(--claro)}
+.opt:hover{border-color:var(--linea-2)}
+.opt[aria-pressed="true"]{border-color:var(--claro);background:rgba(244,239,228,.05)}
+.opt .k{font-size:16px;font-weight:400}
+.opt .v{font-size:12px;color:var(--suave);font-variant-numeric:tabular-nums}
+.setlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.setp{border:1px solid var(--linea);background:transparent;border-radius:2px;padding:6px 6px 8px;cursor:pointer;color:var(--claro);display:flex;flex-direction:column;gap:4px;text-align:left}
+.setp img{width:100%;aspect-ratio:1/1;object-fit:contain}
+.setp span{font-size:12px;line-height:1.25}
+.setp[aria-current="true"]{border-color:var(--claro)}
+.swatches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media (min-width:480px){.swatches{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.sw{border:1px solid transparent;background:transparent;border-radius:2px;padding:0 0 6px;cursor:pointer;display:flex;flex-direction:column;gap:6px;min-width:0;color:var(--suave)}
+.sw img,.sw .img{width:100%;aspect-ratio:1/1;border-radius:2px;object-fit:cover;display:block}
+.sw span{font-size:11.5px;line-height:1.25;overflow-wrap:break-word;hyphens:auto;text-align:left}
+.sw:hover{color:var(--claro)}
+.sw[aria-pressed="true"]{color:var(--claro)}
+.sw[aria-pressed="true"] img{outline:1px solid var(--claro);outline-offset:3px}
+.plants{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media (min-width:480px){.plants{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.pl{border:1px solid transparent;background:var(--plano);border-radius:2px;padding:4px 4px 10px;cursor:pointer;display:flex;flex-direction:column;gap:4px;text-align:left;min-width:0;color:var(--claro)}
+.pl:hover{border-color:var(--linea-2)}
+.pl .img{width:100%;aspect-ratio:3/4;border-radius:2px;display:grid;place-items:center;overflow:hidden}
+.pl .img img{width:100%;height:100%;object-fit:contain}
+.pl b{font-size:12.5px;line-height:1.25;padding-inline:4px;font-weight:400}
+.pl i{font-style:normal;font-size:11px;color:var(--tenue);padding-inline:4px;font-variant-numeric:tabular-nums}
+.pl b .real{display:inline-block;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--acento);margin-left:4px;vertical-align:1px}
+.pl[aria-pressed="true"]{border-color:var(--claro)}
+.sum{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid var(--linea);padding-top:18px}
+.sum .price{font-size:30px;font-weight:300;letter-spacing:-.01em}
+.note{font-size:13px;color:var(--tenue);max-width:70ch}
+.warnbox{border-left:2px solid var(--acento);background:var(--acento-suave);color:var(--claro);padding:14px 16px;font-size:14px;display:flex;flex-direction:column;gap:6px;border-radius:0 2px 2px 0}
+.warnbox b{font-weight:400;color:var(--acento);letter-spacing:.04em}
+
+/* AR */
+.arinfo{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;border:1px solid var(--linea);border-radius:3px;padding:16px}
+.arinfo b{font-weight:400}
+.arinfo .qr{width:128px;height:128px;background:#fff;padding:6px;border-radius:2px}
+.arinfo .qr img,.arinfo .qr canvas{width:100%!important;height:100%!important}
+@media (max-width:460px){.arinfo{grid-template-columns:1fr}}
+
+/* Conjunto */
+.items{display:flex;flex-direction:column;border-top:1px solid var(--linea)}
+.item{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--linea)}
+.item img{width:64px;height:64px;object-fit:contain;background:var(--plano);border-radius:2px}
+.item .t{display:flex;flex-direction:column;min-width:0}
+.item .t b{font-weight:400}
+.item .t span{font-size:13px;color:var(--suave);overflow-wrap:anywhere}
+.item .acts{display:flex;gap:6px}
+.empty{border:1px dashed var(--linea-2);border-radius:3px;padding:28px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+
+/* Tu espacio */
+.esp-tools{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;justify-content:space-between}
+.esp-tools .chips{max-width:100%}
+.esp-medidas{display:flex;align-items:flex-end;gap:10px}
+.esp-medidas label.f{width:92px}
+.esp-medidas label.f input{min-height:40px}
+.esp-medidas .x,.esp-medidas .u{padding-bottom:11px;color:var(--suave);font-size:13px}
+.esp-stage{position:relative;width:100%;aspect-ratio:16/10;max-height:72vh;border-radius:3px;overflow:hidden;background:#231F20;border:1px solid var(--linea)}
+@media (max-width:640px){.esp-stage{aspect-ratio:4/5}}
+.esp-stage.drop{border-color:var(--acento);box-shadow:inset 0 0 0 1px var(--acento)}
+#espCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#espCanvas.sobre{cursor:move}
+.esp-vacio{position:absolute;inset:14% 18%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:1px dashed rgba(244,239,228,.35);border-radius:3px;pointer-events:none;text-align:center}
+.esp-vacio b{font-weight:300;font-size:clamp(22px,4vw,34px);letter-spacing:.04em}
+.esp-vacio span{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--suave)}
+.esp-grid{display:flex;flex-direction:column;gap:24px}
+.esp-main,.esp-side{display:flex;flex-direction:column;gap:20px;min-width:0}
+@media (min-width:1000px){.esp-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;align-items:start}.esp-side{position:sticky;top:84px;max-height:calc(100vh - 160px);overflow:auto}
+  .esp-side .swatches{grid-template-columns:repeat(4,minmax(0,1fr))}.esp-side .sizes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.esp-stage .dims{position:absolute;left:14px;top:14px;z-index:2;font-size:12px;letter-spacing:.06em;color:var(--claro);background:rgba(35,31,32,.6);padding:5px 10px;border-radius:2px;font-variant-numeric:tabular-nums;pointer-events:none}
+.esp-stage .busy{position:absolute;right:14px;bottom:14px;z-index:2;font-size:11px;letter-spacing:.1em;color:var(--suave);pointer-events:none}
+.esp-ar{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;z-index:-1}
+.esp-tray-wrap{display:flex;flex-direction:column;gap:10px}
+.esp-tray-wrap h3 b{font-weight:300;letter-spacing:.04em;text-transform:none;font-size:13px}
+.esp-tray{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.esp-card{flex:0 0 108px;display:flex;flex-direction:column;gap:4px;padding:6px 6px 8px;border:1px solid var(--linea);border-radius:2px;background:var(--plano);color:var(--claro);cursor:grab;touch-action:pan-x;user-select:none;-webkit-user-select:none;text-align:left}
+.esp-card:hover{border-color:var(--linea-2)}
+.esp-card img{width:100%;aspect-ratio:1/1;object-fit:contain;pointer-events:none}
+.esp-card span{font-size:12px;line-height:1.25}
+.esp-card i{font-style:normal;font-size:11px;color:var(--tenue)}
+.esp-ghost{position:fixed;z-index:30;width:96px;height:96px;pointer-events:none;transform:translate(-50%,-60%);opacity:.9;filter:drop-shadow(0 8px 14px rgba(0,0,0,.5))}
+.esp-ghost img{width:100%;height:100%;object-fit:contain}
+.esp-sel{display:flex;flex-direction:column;gap:16px;border:1px solid var(--linea);border-radius:3px;padding:16px}
+.esp-sel .tit{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between}
+.esp-sel .tit b{font-weight:400;font-size:16px}
+.esp-sel .nombres{font-size:13px;color:var(--suave)}
+.esp-sel .falta{color:var(--acento)}
+
+/* Cotización */
+.form{display:grid;gap:14px;grid-template-columns:1fr}
+@media (min-width:640px){.form{grid-template-columns:1fr 1fr}}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--tenue);min-width:0}
+label.f input,label.f select{min-height:46px;border:1px solid var(--linea-2);background:var(--plano);border-radius:2px;padding:0 12px;color:var(--claro);width:100%;font-size:15px;letter-spacing:0;text-transform:none}
+.qt{width:100%;border-collapse:collapse;font-size:14px}
+.qt th{text-align:left;font-weight:400;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--tenue);border-bottom:1px solid var(--linea);padding:10px 6px}
+.qt td{padding:12px 6px;border-bottom:1px solid var(--linea);vertical-align:top}
+.qt td.n,.qt th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.qt tfoot td{border-bottom:0;padding-top:10px;color:var(--suave)}
+.qt tfoot tr.tot td{font-size:18px;color:var(--claro);border-top:1px solid var(--linea-2)}
+.qtwrap{overflow-x:auto}
+.q-step{padding-top:4px}
+.q-falta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px;font-size:12px;letter-spacing:.06em;color:var(--acento)}.q-falta .btn{min-height:30px;padding:0 12px;font-size:12px;border-color:var(--acento);color:var(--acento)}
+.block.need{animation:need 1s 2}@keyframes need{50%{box-shadow:0 0 0 2px var(--acento);border-radius:3px}}
+.qt td.ph{width:64px;padding-right:12px}.qt td.ph img{width:56px;height:56px;object-fit:contain;background:var(--plano);border-radius:2px;display:block}
+.q-err{font-size:12px;letter-spacing:0;text-transform:none;color:var(--acento);min-height:0}
+.q-err:empty{display:none}
+label.f.bad input{border-color:var(--acento)}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--linea-2);border-radius:2px}
+.qty button{width:30px;height:30px;border:0;background:none;cursor:pointer;color:var(--claro)}
+.qty span{min-width:22px;text-align:center;font-variant-numeric:tabular-nums}
+
+/* Taller */
+.drop{border:1px dashed var(--linea-2);border-radius:3px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.two{display:grid;gap:16px}
+@media (min-width:800px){.two{grid-template-columns:1fr 1fr}}
+
+/* Navegación */
+nav.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:rgba(35,31,32,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--linea);
+  padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px));padding-bottom:env(safe-area-inset-bottom,0px)}
+nav.bar .in{max-width:620px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);height:var(--nav-h)}
+nav.bar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--tenue);text-decoration:none;position:relative}
+nav.bar a svg{width:21px;height:21px}
+nav.bar a[aria-current="page"]{color:var(--claro)}
+nav.bar a[aria-current="page"]::before{content:"";position:absolute;top:0;left:34%;right:34%;height:1px;background:var(--acento)}
+nav.bar .badge{position:absolute;top:9px;left:calc(50% + 7px);background:var(--acento);color:var(--fondo);font-size:10px;font-weight:500;letter-spacing:0;border-radius:999px;min-width:17px;height:17px;display:grid;place-items:center;padding:0 4px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 16px);background:var(--claro);color:var(--fondo);padding:11px 18px;border-radius:2px;font-size:14px;z-index:20;max-width:calc(100% - 32px)}
+.loading{display:grid;place-items:center;min-height:50vh;color:var(--tenue);font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+.ar-cart{display:none;position:absolute;left:50%;transform:translateX(-50%);bottom:calc(28px + env(safe-area-inset-bottom,0px));align-items:center;gap:12px;padding:12px 14px 12px 18px;border:1px solid rgba(244,239,228,.3);border-radius:999px;background:rgba(35,31,32,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--claro);font:400 14px/1 var(--f);letter-spacing:.04em;cursor:pointer;white-space:nowrap;z-index:3}
+.ar-cart b{font-weight:400;background:var(--claro);color:var(--fondo);border-radius:999px;padding:6px 10px}
+.ar-cart.ok b{background:var(--acento)}
+model-viewer[ar-status="session-started"] .ar-cart,model-viewer[ar-status="object-placed"] .ar-cart{display:inline-flex}
+.stock{display:inline-flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-top:6px}
+.stock::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.stock.ok{color:#9DBF95}
+.stock.pedido{color:var(--acento)}
+.stock.blk{display:flex}
+.stock.mini{font-size:9.5px;letter-spacing:.08em;margin-top:4px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+
+<div class="app">
+  <header class="top">
+    <a class="brand" href="../index.html" aria-label="FORVA · el catálogo"><img class="nom" src="../logo-forva.svg" alt="FORVA"><span class="sec">Catálogo</span></a>
+    <span class="count mono" id="topCount"></span>
+  </header>
+
+  <div class="loading" id="boot">Cargando los modelos del taller…</div>
+
+  <!-- CATÁLOGO -->
+  <section class="view" id="v-catalogo" hidden>
+    <div class="head">
+      <span class="eyebrow">Catálogo</span>
+      <h1>Piezas para tu espacio</h1>
+      <p class="lede">Elige una pieza y su acabado, y mírala a escala real en tu espacio con la cámara del celular.</p>
+    </div>
+    <div class="chips" id="catFilters" role="group" aria-label="Filtrar por tipo"></div>
+    <div id="catGrid" class="catalogo"></div>
+    <p class="note">Modelos y medidas reales del taller. Los acabados salen de fotos reales de piezas terminadas; Vitrificado negro aún es de referencia.</p>
+  </section>
+
+  <!-- CONFIGURAR -->
+  <section class="view" id="v-configurar" hidden>
+    <div class="row" style="justify-content:space-between">
+      <button class="link" id="cfgBack">← Catálogo</button>
+      <span class="hint" id="cfgEditing"></span>
+    </div>
+    <div class="cfg">
+      <div class="stage">
+        <div class="viewer">
+          <model-viewer id="mvCfg" camera-controls touch-action="pan-y" shadow-intensity="1" shadow-softness="0.9" exposure="1.05" environment-image="neutral" ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" ar-placement="floor" camera-orbit="30deg 72deg auto" interaction-prompt="none">
+            <button slot="ar-button" hidden></button>
+            <!-- Visible solo con la cámara abierta en Android (WebXR). En iPhone, Quick Look muestra su propio botón. -->
+            <button class="ar-cart" id="arCart" type="button"><span id="arCartTxt">Agregar al carrito</span><b id="arCartPrice"></b></button>
+          </model-viewer>
+          <span class="dims" id="cfgDims"></span>
+          <span class="busy" id="cfgBusy" hidden>Actualizando…</span>
+        </div>
+        <p class="hint">Arrastra para girar. Pellizca para acercar.</p>
+      </div>
+      <div class="panel">
+        <div class="head"><h2 id="cfgName"></h2><p class="lede" id="cfgDesc"></p></div>
+        <div class="block" id="cfgSizesBlock"><h3>Medida</h3><div class="sizes" id="cfgSizes"></div></div>
+        <div class="block" id="cfgSetBlock"><h3 id="cfgSetTitle">Otras piezas del set</h3><div class="setlist" id="cfgSetList"></div></div>
+        <div class="block"><h3>Acabado · <b id="cfgFinName"></b></h3><div class="swatches" id="cfgFins"></div><p class="hint fin-desc" id="cfgFinDesc"></p><p class="hint fin-nota">Cada pieza se hace a mano y su acabado se forma en el momento. El color, la textura y el dibujo de la superficie pueden variar respecto a lo que ves en pantalla: por eso no hay dos piezas iguales.</p></div>
+        <div class="block" hidden><h3>Planta · <b id="cfgPlName"></b></h3>
+          <div class="chips" id="plFilters" role="group" aria-label="Filtrar plantas"></div>
+          <div class="plants" id="cfgPlants"></div></div>
+        <div class="sum"><span class="hint"><span id="cfgPrLbl">Precio de prueba</span><span id="cfgStock"></span></span><span class="price mono" id="cfgPrice"></span></div>
+        <div class="row">
+          <button class="btn primary" id="cfgAdd">Agregar al conjunto</button>
+          <button class="btn" id="cfgAR">Ver en mi espacio</button>
+          <button class="btn" id="cfgSet" hidden></button>
+        </div>
+        <div id="cfgArInfo"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TU ESPACIO -->
+  <section class="view" id="v-proyecto" hidden>
+    <div class="head">
+      <span class="eyebrow">Tu espacio</span>
+      <h1>Acomoda tus piezas</h1>
+      <p class="lede">Arrastra las piezas al espacio y muévelas donde quieras. Luego elige su acabado y míralas a escala real con la cámara.</p>
+    </div>
+    <div class="esp-tools">
+      <div class="esp-medidas" aria-label="Medidas de tu espacio">
+        <label class="f">Ancho<input id="espW" type="number" min="1" max="15" step="0.5" value="3" inputmode="decimal"></label>
+        <span class="x">×</span>
+        <label class="f">Fondo<input id="espD" type="number" min="1" max="15" step="0.5" value="2.5" inputmode="decimal"></label>
+        <span class="u">metros</span>
+      </div>
+      <div class="chips" role="group" aria-label="Vista del espacio">
+        <button class="chip" data-vista="frontal" aria-pressed="true">Frontal</button>
+        <button class="chip" data-vista="trasera" aria-pressed="false">Trasera</button>
+        <button class="chip" data-vista="izq" aria-pressed="false">Lateral izq.</button>
+        <button class="chip" data-vista="der" aria-pressed="false">Lateral der.</button>
+        <button class="chip" data-vista="3d" aria-pressed="false">3D</button>
+        <button class="chip" data-vista="planta" aria-pressed="false">Planta</button>
+      </div>
+    </div>
+    <div class="esp-grid"><div class="esp-main">
+    <div class="esp-stage" id="espStage">
+      <canvas id="espCanvas" aria-label="Tu espacio: arrastra las piezas para acomodarlas"></canvas>
+      <div class="esp-vacio" id="espVacio"><b>Tu espacio</b><span>Arrastra aquí las piezas</span></div>
+      <span class="dims" id="espInfo"></span>
+      <span class="busy" id="espBusy" hidden>Cargando…</span>
+      <model-viewer id="mvPrj" loading="eager" class="esp-ar" shadow-intensity="1" exposure="1.05" environment-image="neutral" ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" ar-placement="floor" interaction-prompt="none">
+        <button slot="ar-button" hidden></button>
+      </model-viewer>
+    </div>
+    <div class="esp-tray-wrap">
+      <h3>Piezas <b>· arrastra al espacio o toca para agregar</b></h3>
+      <div class="esp-tray" id="espTray"></div>
+    </div>
+    </div><aside class="esp-side">
+    <div class="esp-sel" id="espSel"></div>
+    <div class="row">
+      <button class="btn primary" id="prjAR">Ver en mi espacio</button>
+      <a class="btn" href="#cotizacion">Ir al carrito</a>
+    </div>
+    <div id="prjArInfo"></div>
+    </aside></div>
+  </section>
+
+  <!-- COTIZACIÓN -->
+  <section class="view" id="v-cotizacion" hidden>
+    <div class="head">
+      <span class="eyebrow">Carrito</span>
+      <h1>Tu pedido</h1>
+      <p class="lede">Registra tus datos, revisa las piezas y envíanos tu cotización por WhatsApp. También puedes descargarla en PDF.</p>
+    </div>
+    <h3 class="q-step">1 · Tus datos</h3>
+    <form class="form" id="qForm" novalidate onsubmit="return false">
+      <label class="f" data-k="cli">Nombre del cliente<input id="qCli" autocomplete="name" placeholder="Nombre y apellido o razón social"><small class="q-err"></small></label>
+      <label class="f" data-k="pro">Nombre del proyecto<input id="qName" placeholder="Ej. Casa Ordóñez, terraza"><small class="q-err"></small></label>
+      <label class="f" data-k="id">Cédula o RUC<input id="qId" inputmode="numeric" maxlength="13" placeholder="10 o 13 dígitos"><small class="q-err"></small></label>
+      <label class="f" data-k="mail">Correo<input id="qMail" type="email" autocomplete="email" placeholder="nombre@correo.com"><small class="q-err"></small></label>
+      <label class="f" data-k="tel">Teléfono<input id="qTel" type="tel" autocomplete="tel" placeholder="Ej. 099 123 4567"><small class="q-err"></small></label>
+      <label class="f" data-k="dir">Dirección<input id="qDir" autocomplete="street-address" placeholder="Ciudad, calle y número"><small class="q-err"></small></label>
+      <label class="f" id="qTypeWrap">Tipo de cliente<select id="qType">
+        <option value="final">Cliente final</option>
+        <option value="pro">Arquitecto o paisajista (−15 %)</option>
+        <option value="tienda">Tienda de diseño (−25 %)</option>
+        <option value="fora">FORA (−30 %)</option></select></label>
+    </form>
+    <p class="hint">Usamos tus datos solo para preparar y responder tu cotización.</p>
+    <h3 class="q-step">2 · Piezas</h3>
+    <div class="qtwrap"><table class="qt" id="qTable"></table></div>
+    <div class="warnbox">
+      <b>Piezas hechas a mano</b>
+      <span>Cada pieza se hace a mano y bajo pedido en Guachapala, Azuay. El tono, la textura y el dibujo de cada acabado (Pavona, Yagual, Jubones, Narrío y Vitrificado) varían de una pieza a otra y son parte de su carácter: no hay dos iguales.</span>
+      <span class="mono" style="font-size:13px">Disponibles a partir de mediados de enero. Los tiempos de entrega se anunciarán próximamente.</span>
+    </div>
+    <div class="row">
+      <button class="btn primary" id="qWa">Enviar a FORA por WhatsApp</button>
+      <button class="btn" id="qPdf">Descargar cotización PDF</button>
+      <button class="btn" id="qShare" hidden>Compartir PDF</button>
+      <button class="btn" id="qLink">Copiar enlace del proyecto</button>
+    </div>
+    <p class="note" id="qNote"></p>
+  </section>
+
+  <!-- TALLER -->
+  <section class="view" id="v-taller" hidden>
+    <div class="head">
+      <h1>Taller</h1>
+      <p class="lede">Para el equipo: prueba modelos 3D nuevos antes de sumarlos al catálogo y carga fotos reales de acabados. Por ahora lo que subas queda solo en este navegador.</p>
+    </div>
+    <div class="two">
+      <div class="drop">
+        <h2>Acabado desde foto</h2>
+        <p class="hint">Sube una foto de frente de la superficie de una pieza, bien iluminada y sin sombras fuertes. Se aplica como textura a todos los modelos.</p>
+        <label class="f">Nombre del acabado<input id="tFinName" placeholder="Ej. Pavona arena"></label>
+        <label class="f">Foto<input type="file" id="tFinFile" accept="image/*"></label>
+        <div class="row"><button class="btn primary small" id="tFinAdd" disabled>Agregar acabado</button></div>
+        <div class="swatches" id="tFinList"></div>
+      </div>
+      <div class="drop">
+        <h2>Probar modelo 3D</h2>
+        <p class="hint">Archivo GLB o GLTF en una sola pieza, con medidas en metros. Sirve para revisar escala y forma antes de sumarlo al catálogo.</p>
+        <label class="f">Archivo<input type="file" id="tGlb" accept=".glb,.gltf,model/gltf-binary"></label>
+        <div class="viewer" id="tGlbWrap" hidden>
+          <model-viewer id="mvUp" camera-controls touch-action="pan-y" shadow-intensity="1" environment-image="neutral" ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" interaction-prompt="none"></model-viewer>
+          <span class="dims" id="tGlbDims"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<nav class="bar" aria-label="Secciones">
+  <div class="in">
+    <a href="#catalogo" data-v="catalogo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 8h12l-1.6 12H7.6z"/><path d="M5 5h14v3H5z"/></svg>Catálogo</a>
+    <a href="#proyecto" data-v="proyecto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 20h18"/><path d="M5 20l1-7h4l1 7"/><path d="M13 20l1-9h5l1 9"/></svg>Tu espacio<span class="badge" id="navCount" hidden></span></a>
+    <a href="#cotizacion" data-v="cotizacion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5h2l2.2 10.2a1 1 0 0 0 1 .8h8.6a1 1 0 0 0 1-.8L20 8H7"/><circle cx="10" cy="19.5" r="1.2"/><circle cx="17" cy="19.5" r="1.2"/></svg>Carrito</a>
+    <a href="#taller" data-v="taller" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 15V4M7 9l5-5 5 5"/><path d="M4 15v5h16v-5"/></svg>Taller</a>
+  </div>
+</nav>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<script type="importmap">
+{"imports":{"three":"tres/three.module.js","three/addons/":"tres/addons/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+/* ---------------- Datos (de prueba) ---------------- */
+const MODELS = [
+  {id:'organe', name:'Organe', tags:['alta','set'], desc:'Ánfora alta con asas y anillos horizontales. La misma forma en dos medidas.',
+   sizes:[{k:'M',file:'organe_m_fibrocemento.glb',d:53.5,h:100,p:190},{k:'G',file:'organe_g_fibrocemento.glb',d:69,h:130,p:290}]},
+  {id:'veneza', name:'Veneza', tags:['set'], desc:'Textura de puntos en relieve y perfil levemente cónico. La misma forma en tres medidas.',
+   sizes:[{k:'P',file:'maceta_veneza_P.glb',d:33,h:42.5,p:55},{k:'M',file:'maceta_veneza_M.glb',d:43,h:58.5,p:80},{k:'G',file:'maceta_veneza_G.glb',d:56,h:71,p:115}]},
+  {id:'sevilha', name:'Sevilha', tags:['alta','set'], desc:'Dos piezas distintas que se complementan: una esbelta de cuello acampanado y otra ancha con tres anillos.',
+   sizes:[{k:'M',file:'sevilha-M.glb',d:50,h:84,p:140,forma:'a'},{k:'G',file:'sevilha-G.glb',d:80,h:93,p:210,forma:'b'}]},
+  {id:'ipe', name:'Ipe', tags:['set'], desc:'Cilindro de boca ancha con anillos en relieve. La misma forma en tres medidas.',
+   sizes:[{k:'P',file:'maceta-fibrocemento-P.glb',d:27,h:40,p:45},{k:'M',file:'maceta-fibrocemento-M.glb',d:35,h:50,p:65},{k:'G',file:'maceta-fibrocemento-G.glb',d:44,h:61.5,p:90}]},
+  {id:'granada', name:'Granada', tags:['alta','set'], desc:'Textura de puntos en relieve en dos piezas distintas: un ánfora y un jarrón alto de 1,70 m.',
+   sizes:[{k:'M',file:'maceta-granada-fibrocemento.glb',d:56,h:73,p:150,forma:'a'},{k:'G',file:'maceta-granada-g-fibrocemento.glb',d:70,h:170,p:340,forma:'b'}]},
+  {id:'bacia', name:'Bacia', tags:['baja'], desc:'Cuenco bajo y amplio para suculentas, agaves y cubresuelos.',
+   sizes:[{k:'Única',file:'vaso-bacia-100x40.glb',d:100,h:40,p:160}]},
+  {id:'dubai', name:'Dubai', tags:['set'], desc:'Cuerpo abombado con relieve de piedras y labio redondeado. La misma forma en dos medidas.',
+   sizes:[{k:'M',file:'maceta_dubai_M.glb',d:50,h:54,p:125},{k:'G',file:'maceta_dubai_G.glb',d:61,h:75,p:180}]},
+  {id:'lilian', name:'Lilian', tags:['alta'], desc:'Silueta esbelta con relieve vertical tallado. Ideal para esquinas y entradas.',
+   sizes:[{k:'Única',file:'maceta-lilian-fibrocemento.glb',d:49,h:88,p:165}]},
+  {id:'moscou', name:'Moscou', tags:['alta'], desc:'Cuerpo ovalado con relieve de cuadrícula y labio redondeado.',
+   sizes:[{k:'Única',file:'moscou.glb',d:59,h:73,p:150}]},
+  {id:'jarro', name:'Jarro', tags:['alta'], desc:'Jarrón de hombros redondeados, base angosta y labio marcado. Por ahora en medida G.',
+   sizes:[{k:'G',file:'jarro-g-fibrocemento.glb',d:50,h:72,p:120}]},
+  {id:'egipto', name:'Egipto', tags:[], desc:'Vasija amplia de hombros redondeados que se angosta hacia la base.',
+   sizes:[{k:'Única',file:'maceta-egipto.glb',d:80,h:85,p:190}]},
+  {id:'italia', name:'Italia', tags:['set'], desc:'Vasija amplia con anillos horizontales en relieve y labio redondeado. La misma forma en tres medidas.',
+   sizes:[{k:'P',file:'maceta-italia-p.glb',d:50,h:60,p:120},{k:'M',file:'maceta-italia-m.glb',d:70,h:80,p:170},{k:'G',file:'maceta-italia-g.glb',d:80,h:100,p:230}]},
+  {id:'fonte-egipcio', name:'Fonte Egipcio', tags:['alta'], desc:'Boca acampanada y textura rugosa en toda la superficie. Pieza de un metro de alto.',
+   sizes:[{k:'Única',file:'fonte-egipcio.glb',d:76,h:100,p:260}]},
+];
+const TYPES = [['todas','Todas'],['set','Sets'],['alta','Altas'],['baja','Bajas']];
+const FINISHES = [
+  {id:'original', name:'Acabado por definir', mult:1, rough:.9, oculto:true},  // concreto crudo: vista por defecto, no se comercializa
+  {id:'coral-beige', name:'Pavona beige', old:'Coral beige', mult:1, rough:.95, photo:'coral-beige', grp:'Pavona'},
+  {id:'coral-arena', name:'Pavona arena', old:'Coral arena', mult:1, rough:.95, photo:'coral-arena', grp:'Pavona'},
+  {id:'coral-gris', name:'Pavona gris', old:'Coral gris', mult:1, rough:.95, photo:'coral-gris', grp:'Pavona'},
+  {id:'coral-gris-blanco', name:'Pavona negro', old:'Coral gris con blanco', mult:1, rough:.95, photo:'coral-gris-blanco', grp:'Pavona'},
+  {id:'recife', name:'Yagual arena', old:'Recife', mult:1.05, rough:.9, photo:'recife', grp:'Yagual'},
+  {id:'recife-reagente', name:'Yagual rosa', old:'Recife con reagente', mult:1.1, rough:.9, photo:'recife-reagente', grp:'Yagual'},
+  {id:'recife-oxido', name:'Yagual óxido', old:'Recife óxido', mult:1.1, rough:.9, photo:'recife-oxido', grp:'Yagual'},
+  {id:'mediterraneo', name:'Jubones', old:'Mediterráneo', mult:1.1, rough:.9, photo:'mediterraneo', grp:'Jubones'},
+  {id:'mediterraneo-azul', name:'Jubones arena', old:'Mediterráneo azul', mult:1.1, rough:.9, photo:'mediterraneo-azul', grp:'Jubones'},
+  {id:'vit-verde', name:'Vitrificado verde Teresa', mult:1.25, rough:.22, photo:'vit-verde', grp:'Vitrificado'},
+  {id:'vit-azul', name:'Vitrificado azul camaleón', mult:1.25, rough:.22, photo:'vit-azul', grp:'Vitrificado'},
+  {id:'vit-negro', name:'Vitrificado negro (referencia)', mult:1.25, rough:.16, grp:'Vitrificado'},
+  {id:'antique', name:'Narrío crema', old:'Antique', mult:1.05, rough:.88, photo:'narrio', grp:'Narrío', wear:[.56,.21,.12]},
+];
+// Texto de cada línea de acabados (se muestra al elegir un acabado de esa línea).
+const GRP_DESC = {
+  Pavona:'Por los corales de Galápagos, de superficie porosa y tonos de arena.',
+  'Narrío':'Por Cerro Narrío, en Cañar, uno de los sitios alfareros más antiguos de los Andes ecuatorianos. Hace más de 3.000 años, sus artesanos pintaban bandas rojas sobre un fondo claro; aquí, el rojo de la terracota asoma entre la cal gastada.',
+  Jubones:'Por el valle seco del Azuay, de laderas áridas y tierra lavada por el viento.',
+  Yagual:'Por el árbol del páramo de El Cajas, cuya corteza se desprende en capas finas de tonos arena, rosa y óxido.',
+};
+// Plantas ocultas en el sitio. Para volver a mostrarlas, cambia a false.
+const SIN_PLANTAS = true;
+// Precios ocultos hasta tener el cálculo real de costos. Para mostrarlos, cambia a false.
+const SIN_PRECIOS = true;
+const PLANTS = [
+  {id:'none', name:'Sin planta', cat:'todas', h:0, p:0},
+  {id:'monstera', name:'Monstera', cat:'interior', h:.9, p:35},
+  {id:'sansevieria', name:'Sansevieria', cat:'interior', h:.7, p:22},
+  {id:'kentia', name:'Palma kentia', cat:'interior', h:1.6, p:65},
+  {id:'ficus', name:'Ficus lyrata', cat:'interior', h:1.5, p:55},
+  {id:'strelitzia', name:'Ave del paraíso', cat:'exterior', h:1.46, p:48, real:'strelitzia.glb'},
+  {id:'pennisetum', name:'Pasto ornamental', cat:'exterior', h:.8, p:18},
+  {id:'lavanda', name:'Lavanda', cat:'exterior', h:.5, p:12},
+  {id:'buxus', name:'Buxus en bola', cat:'exterior', h:.6, p:30},
+  {id:'olivo', name:'Olivo', cat:'arboles', h:1.8, p:120},
+  {id:'agave', name:'Agave', cat:'suculentas', h:.6, p:28},
+  {id:'cactus', name:'Cactus columnar', cat:'suculentas', h:1.2, p:40},
+  // Plantas realistas escaneadas (Poly Haven, licencia CC0)
+  {id:'anturio', name:'Anturio', cat:'interior', h:.47, p:28, real:'anturio.glb'},
+  {id:'calathea', name:'Calathea', cat:'interior', h:.42, p:26, real:'calathea.glb'},
+  {id:'helecho', name:'Helecho', cat:'interior', h:.43, p:18, real:'helecho.glb'},
+  {id:'pachira', name:'Pachira (árbol del dinero)', cat:'interior', h:1.15, p:45, real:'pachira.glb'},
+  {id:'suculenta-real', name:'Suculenta', cat:'suculentas', h:.25, p:12, real:'suculenta.glb'},
+  {id:'othonna', name:'Suculenta arbustiva', cat:'suculentas', h:.96, p:35, real:'othonna.glb'},
+  {id:'arbol', name:'Árbol ornamental', cat:'arboles', h:2.4, p:150, real:'arbol.glb'},
+];
+const PCATS = [['todas','Todas'],['realistas','Realistas'],['interior','Interior'],['exterior','Exterior'],['arboles','Árboles'],['suculentas','Suculentas']];
+const CLIENT = {final:{n:'Cliente final',d:0}, pro:{n:'Arquitecto o paisajista',d:.15}, tienda:{n:'Tienda de diseño',d:.25}, fora:{n:'FORA',d:.30}};
+const IVA = .15;
+
+/* ---------------- Utilidades ---------------- */
+const $ = s => document.querySelector(s);
+const money = n => '$' + n.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:0});
+const money2 = n => '$' + n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function hashStr(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+const lerp=(a,b,t)=>a+(b-a)*t, clamp=(x,a,b)=>Math.max(a,Math.min(b,x)), sstep=t=>t*t*(3-2*t);
+function hex(c){return [parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)]}
+function mix(a,b,t){return [lerp(a[0],b[0],t),lerp(a[1],b[1],t),lerp(a[2],b[2],t)]}
+let toastT; function toast(msg){const t=$('#toast');t.textContent=msg;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,2600)}
+const inFrame = (()=>{try{return window.self!==window.top}catch(e){return true}})();
+
+/* Ruido de valor periódico (se repite sin costura) */
+function makeNoise(gx,gy,seed){const r=rng(seed),v=new Float32Array(gx*gy);for(let i=0;i<v.length;i++)v[i]=r();
+  return (u,w)=>{const x=u*gx,y=w*gy,x0=Math.floor(x),y0=Math.floor(y),fx=sstep(x-x0),fy=sstep(y-y0);
+    const X0=((x0%gx)+gx)%gx,X1=(X0+1)%gx,Y0=((y0%gy)+gy)%gy,Y1=(Y0+1)%gy;
+    return lerp(lerp(v[Y0*gx+X0],v[Y0*gx+X1],fx),lerp(v[Y1*gx+X0],v[Y1*gx+X1],fx),fy)}}
+function fbm(seed,base,oct=4,ay=1){const ns=[];for(let o=0;o<oct;o++)ns.push(makeNoise(base*2**o,Math.max(1,Math.round(base*ay))*2**o,seed+o*97));
+  return (u,w)=>{let s=0,a=.5,t=0;for(const n of ns){s+=n(u,w)*a;t+=a;a*=.5}return s/t}}
+function wrapDraw(size,x,y,r,fn){for(const dx of [-size,0,size])for(const dy of [-size,0,size]){if(x+dx>-r&&x+dx<size+r&&y+dy>-r&&y+dy<size+r)fn(x+dx,y+dy)}}
+
+/* ---------------- Texturas de acabado (referencia) ---------------- */
+const TS = 512;
+function pixels(fn){const c=document.createElement('canvas');c.width=c.height=TS;const g=c.getContext('2d');const im=g.createImageData(TS,TS);
+  for(let y=0;y<TS;y++)for(let x=0;x<TS;x++){const [r,gg,b]=fn(x/TS,y/TS,x,y);const i=(y*TS+x)*4;im.data[i]=r;im.data[i+1]=gg;im.data[i+2]=b;im.data[i+3]=255}
+  g.putImageData(im,0,0);return {c,g}}
+const PAINT = {
+  original(){const n=fbm(3,6,3);return pixels((u,v)=>mix(hex('#B9B6AE'),hex('#D6D3CB'),n(u,v))).c},
+  coral(){const n=fbm(11,4,4),m=fbm(23,16,3);const A=hex('#D8A58C'),B=hex('#B9826B'),C=hex('#E9C5AE');
+    const {c,g}=pixels((u,v)=>{const t=n(u,v);let col=mix(B,A,clamp(t*1.4-.2,0,1));col=mix(col,C,clamp((m(u,v)-.62)*3,0,1));return col});
+    const r=rng(5);for(let i=0;i<1400;i++){const x=r()*TS,y=r()*TS,rad=1+Math.pow(r(),3)*7;
+      wrapDraw(TS,x,y,rad+2,(px,py)=>{g.fillStyle='rgba(255,236,222,.35)';g.beginPath();g.ellipse(px+.8,py+.8,rad*1.1,rad*.9,0,0,7);g.fill();
+        g.fillStyle='rgba(78,44,34,.55)';g.beginPath();g.ellipse(px,py,rad,rad*.8,r()*3,0,7);g.fill()})}
+    return c},
+  recife(){const r=rng(17),P=[];for(let i=0;i<70;i++)P.push([r()*TS,r()*TS,r()]);const n=fbm(31,6,3);
+    const A=hex('#CFC6B6'),B=hex('#A89F8F'),D=hex('#6F675B');
+    const {c}=pixels((u,v,x,y)=>{let d1=1e9,d2=1e9,k=0;for(const p of P){let dx=Math.abs(x-p[0]),dy=Math.abs(y-p[1]);dx=Math.min(dx,TS-dx);dy=Math.min(dy,TS-dy);const d=dx*dx+dy*dy;
+        if(d<d1){d2=d1;d1=d;k=p[2]}else if(d<d2)d2=d}
+      const e=Math.sqrt(d2)-Math.sqrt(d1);let col=mix(B,A,clamp(n(u,v)*1.2+k*.25-.2,0,1));
+      if(e<5)col=mix(D,col,e/5);return col});
+    return c},
+  mediterraneo(){const base=fbm(41,3,4),blue=fbm(53,2,4,2.5),och=fbm(67,3,4,2),st=fbm(79,2,3,8);
+    const W=hex('#EDE8DC'),Bl=hex('#3E6E8E'),Oc=hex('#C59E66'),G=hex('#B9B4A8');
+    const {c}=pixels((u,v)=>{let col=mix(G,W,clamp(base(u,v)*1.5-.1,0,1));
+      col=mix(col,Bl,clamp((blue(u,v)-.55)*4,0,.85));col=mix(col,Oc,clamp((och(u,v)-.6)*4,0,.7));
+      col=mix(col,W,clamp((st(u,v)-.55)*2.5,0,.6));return col});return c},
+  antique(){const n=fbm(91,4,5),p=fbm(103,3,4),s=fbm(117,32,2);const A=hex('#5E5850'),B=hex('#7B746A'),Gr=hex('#6F7D63'),L=hex('#A7A091');
+    const {c}=pixels((u,v)=>{let col=mix(A,B,clamp(n(u,v)*1.3-.15,0,1));col=mix(col,Gr,clamp((p(u,v)-.55)*3,0,.75));col=mix(col,L,clamp((s(u,v)-.7)*3,0,.6));return col});return c},
+  vit(colA,colB,seed){const n=fbm(seed,3,4);const A=hex(colA),B=hex(colB);
+    const {c,g}=pixels((u,v)=>mix(A,B,clamp(n(u,v)*1.6-.3,0,1)));
+    const r=rng(seed+3);g.lineWidth=1;
+    for(let i=0;i<170;i++){let x=r()*TS,y=r()*TS,a=r()*6.28;const len=20+r()*60;g.strokeStyle=r()<.5?'rgba(255,255,255,.22)':'rgba(0,0,0,.28)';
+      g.beginPath();g.moveTo(x,y);for(let s=0;s<len;s+=4){a+=(r()-.5)*.9;x+=Math.cos(a)*4;y+=Math.sin(a)*4;g.lineTo(x,y)}g.stroke()}
+    return c},
+  'vit-verde'(){return PAINT.vit('#5E8A63','#2E5A44',131)},
+  'vit-negro'(){return PAINT.vit('#2A2C2B','#0E0F0F',151)},
+  'vit-azul'(){return PAINT.vit('#2F6C88','#3A4F7A',171)},
+};
+const texCache = {};
+function finishCanvas(id){if(texCache[id])return texCache[id];const f=FINISHES.find(f=>f.id===id);texCache[id]=f.canvas||PAINT[id]();return texCache[id]}
+// Texturas fotográficas: se descargan solo cuando alguien elige ese acabado.
+const TBASE=()=>MBASE.replace(/modelos\/$/,'texturas/');
+const finLoading={};
+function ensureFinish(id){const f=FINISHES.find(f=>f.id===id);if(!f||!f.photo||f.canvas)return Promise.resolve();
+  return finLoading[id]||(finLoading[id]=new Promise((res,rej)=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=im.naturalWidth;c.getContext('2d').drawImage(im,0,0);f.canvas=c;res()};im.onerror=()=>rej(new Error('No se pudo cargar la textura '+f.name));im.src=TBASE()+f.photo+'.jpg?v=3'}))}
+const soilCanvas=(()=>{let c;return()=>{if(c)return c;const n=fbm(7,8,4);c=pixels((u,v)=>mix(hex('#2B211B'),hex('#4A3A2E'),n(u,v))).c;return c}})();
+function canvasTex(cv){const t=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;t.userData.mimeType='image/jpeg';t.anisotropy=4;return t}
+const matCache={};
+function finishMat(id){if(matCache[id])return matCache[id];const f=FINISHES.find(f=>f.id===id);
+  matCache[id]=new THREE.MeshStandardMaterial({map:canvasTex(finishCanvas(id)),roughness:f.rough,metalness:0,vertexColors:!!f.wear,name:'acabado-'+id});return matCache[id]}
+
+/* ---------------- Modelos reales (GLB del taller) ---------------- */
+const loader=new GLTFLoader();loader.setMeshoptDecoder(MeshoptDecoder);
+const potCache={};
+// Dentro de Claude los modelos viajan como texto base64 (.txt); en un sitio propio se leen los .glb directamente.
+// Si la página se abre sin barra final (guablid.com/espacio), los modelos se buscan dentro de esa carpeta.
+const MBASE=(location.pathname.endsWith('/')||/\.html?$/.test(location.pathname))?'modelos/':location.pathname.split('/').pop()+'/modelos/';
+async function loadGLB(file,dir){let buf;const BASE=dir?MBASE.replace(/modelos\/$/,dir+'/'):MBASE;
+  try{const r=await fetch(BASE+file);if(!r.ok)throw 0;buf=await r.arrayBuffer();if(buf.byteLength<12||new TextDecoder().decode(new Uint8Array(buf,0,4))!=='glTF')throw 0}
+  catch(e){const r=await fetch(BASE+file.replace(/\.glb$/,'.txt'));if(!r.ok)throw new Error('No se encontró el modelo '+file);const b64=(await r.text()).trim();const bin=atob(b64);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);buf=u.buffer}
+  return await loader.parseAsync(buf,'')}
+function toFloat(attr){const n=attr.itemSize,f=new Float32Array(attr.count*n),G=['getX','getY','getZ','getW'];for(let i=0;i<attr.count;i++)for(let k=0;k<n;k++)f[i*n+k]=attr[G[k]](i);return new THREE.BufferAttribute(f,n)}
+async function loadPot(file){if(potCache[file])return potCache[file];
+  potCache[file]=(async()=>{const gl=await loadGLB(file);const sc=gl.scene;sc.updateMatrixWorld(true);
+    const parts=[];sc.traverse(o=>{if(!o.isMesh)return;let g=o.geometry.clone();
+      const ng=new THREE.BufferGeometry();ng.setAttribute('position',toFloat(g.attributes.position));if(g.attributes.normal)ng.setAttribute('normal',toFloat(g.attributes.normal));if(g.index)ng.setIndex(g.index.clone());
+      ng.applyMatrix4(o.matrixWorld);if(!ng.attributes.normal)ng.computeVertexNormals();
+      // UV cilíndricas en escala real: una repetición ≈ 32 cm
+      ng.computeBoundingBox();const bb=ng.boundingBox,rMax=Math.max(bb.max.x,-bb.min.x,bb.max.z,-bb.min.z),reps=Math.max(1,Math.round(2*Math.PI*rMax/.32));
+      const P=ng.attributes.position,uv=new Float32Array(P.count*2);for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i);uv[i*2]=(Math.atan2(x,z)/(2*Math.PI)+.5)*reps;uv[i*2+1]=y/.32}
+      ng.setAttribute('uv',new THREE.BufferAttribute(uv,2));
+      const m=Array.isArray(o.material)?o.material[0]:o.material;const om=m.clone();if(om.map){om.map=null}om.side=THREE.FrontSide;
+      parts.push({geo:ng,orig:om,interior:/interior/i.test(m.name||'')})});
+    let top=0;parts.forEach(p=>{p.geo.computeBoundingBox();top=Math.max(top,p.geo.boundingBox.max.y)});
+    const soilY=top-.045;let rIn=1e9;
+    parts.forEach(p=>{const P=p.geo.attributes.position;for(let i=0;i<P.count;i++){const y=P.getY(i);if(Math.abs(y-soilY)<.012){const r=Math.hypot(P.getX(i),P.getZ(i));if(r<rIn)rIn=r}}});
+    if(rIn===1e9)rIn=.1;return {parts,soilY,rIn:rIn*.97}})();
+  return potCache[file]}
+
+/* Desgaste por uso: el color de fondo (terracota) asoma donde una pieza real se gasta:
+   el borde de la boca, la base, las aristas y relieves; con manchas irregulares, nunca parejo. */
+function hash3(x,y,z){let h=Math.sin(x*127.1+y*311.7+z*74.7)*43758.5453;return h-Math.floor(h)}
+function vnoise(x,y,z){const X=Math.floor(x),Y=Math.floor(y),Z=Math.floor(z),fx=x-X,fy=y-Y,fz=z-Z,u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy),w=fz*fz*(3-2*fz);
+  const L=(a,b,t)=>a+(b-a)*t,c=(i,j,k)=>hash3(X+i,Y+j,Z+k);
+  return L(L(L(c(0,0,0),c(1,0,0),u),L(c(0,1,0),c(1,1,0),u),v),L(L(c(0,0,1),c(1,0,1),u),L(c(0,1,1),c(1,1,1),u),v),w)}
+function fbm3(x,y,z){return vnoise(x,y,z)*.55+vnoise(x*2.1,y*2.1,z*2.1)*.3+vnoise(x*4.3,y*4.3,z*4.3)*.15}
+const wstep=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
+function wearGeo(p,yMin,yMax,tint){if(p.wearGeo)return p.wearGeo;const g=p.geo.clone(),P=g.attributes.position,n=P.count;
+  const key=i=>Math.round(P.getX(i)*2e3)+','+Math.round(P.getY(i)*2e3)+','+Math.round(P.getZ(i)*2e3);
+  const gid=new Int32Array(n),groups=new Map();for(let i=0;i<n;i++){const k=key(i);let id=groups.get(k);if(id===undefined){id=groups.size;groups.set(k,id)}gid[i]=id}
+  const G=groups.size,sx=new Float32Array(G),sy=new Float32Array(G),sz=new Float32Array(G),cnt=new Float32Array(G);
+  const idx=g.index?g.index.array:null,tri=idx?idx.length/3:n/3,a=new THREE.Vector3(),b=new THREE.Vector3(),c=new THREE.Vector3(),e1=new THREE.Vector3(),e2=new THREE.Vector3();
+  for(let t=0;t<tri;t++){const i0=idx?idx[t*3]:t*3,i1=idx?idx[t*3+1]:t*3+1,i2=idx?idx[t*3+2]:t*3+2;a.fromBufferAttribute(P,i0);b.fromBufferAttribute(P,i1);c.fromBufferAttribute(P,i2);
+    e1.subVectors(b,a);e2.subVectors(c,a);e1.cross(e2);const l=e1.length();if(l<1e-12)continue;e1.divideScalar(l);
+    for(const i of [i0,i1,i2]){const q=gid[i];sx[q]+=e1.x;sy[q]+=e1.y;sz[q]+=e1.z;cnt[q]++}}
+  const crease=new Float32Array(G);for(let q=0;q<G;q++)crease[q]=cnt[q]?1-Math.hypot(sx[q],sy[q],sz[q])/cnt[q]:0;
+  const sorted=Array.from(crease).sort((x,y)=>x-y),q90=Math.max(sorted[Math.floor(G*.92)]||0,1e-4);
+  const col=new Float32Array(n*3);
+  for(let i=0;i<n;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i);
+    const edge=Math.min(1,crease[gid[i]]/q90);
+    const rim=wstep(yMax-.04,yMax-.004,y),base=wstep(yMin+.03,yMin+.002,y)*.7;
+    const big=fbm3(x*7+3.1,y*7,z*7),fine=fbm3(x*38,y*38+5.7,z*38);
+    const zona=wstep(.2,.56,big);                                   // el desgaste se concentra en zonas, no en toda la pieza
+    let w=Math.max(edge*1.05*zona,rim*(.65+zona*.6),base*(.6+zona*.6))+wstep(.6,.8,big)*.55;
+    w=w+(fine-.5)*.6;                                                 // borde roto, irregular
+    w=wstep(.5,.76,w);
+    for(let k=0;k<3;k++)col[i*3+k]=1-w*(1-tint[k])}
+  g.setAttribute('color',new THREE.BufferAttribute(col,3));p.wearGeo=g;return g}
+let soilMat;
+async function potGroup(model,s,finishId){const d=await loadPot(s.file);if(finishId!=='original')await ensureFinish(finishId);const g=new THREE.Group();
+  const F=FINISHES.find(f=>f.id===finishId);let yMin=1e9,yMax=-1e9;if(F&&F.wear)d.parts.forEach(p=>{yMin=Math.min(yMin,p.geo.boundingBox.min.y);yMax=Math.max(yMax,p.geo.boundingBox.max.y)});
+  d.parts.forEach((p,i)=>{const plain=finishId==='original'||p.interior,mat=plain?p.orig:finishMat(finishId);const geo=(!plain&&F.wear)?wearGeo(p,yMin,yMax,F.wear):p.geo;const mesh=new THREE.Mesh(geo,mat);mesh.name='maceta-'+i;g.add(mesh)});
+  const sg=new THREE.CircleGeometry(d.rIn,48);sg.rotateX(-Math.PI/2);sg.translate(0,d.soilY,0);
+  if(!soilMat)soilMat=new THREE.MeshStandardMaterial({map:canvasTex(soilCanvas()),roughness:1,name:'tierra'});
+  const soil=new THREE.Mesh(sg,soilMat);soil.name='tierra';g.add(soil);g.userData.soilY=d.soilY;return g}
+
+/* ---------------- Plantas (volumen de referencia) ---------------- */
+const PM={};function pmat(key,color,rough=.8){if(!PM[key])PM[key]=new THREE.MeshStandardMaterial({color,roughness:rough,metalness:0,side:THREE.DoubleSide,name:key});return PM[key]}
+const UP=new THREE.Vector3(0,1,0);
+function leafGeo(w,l,droop=0,seg=10){const s=new THREE.Shape();s.moveTo(0,0);s.quadraticCurveTo(w,l*.42,0,l);s.quadraticCurveTo(-w,l*.42,0,0);
+  const g=new THREE.ShapeGeometry(s,seg);if(droop){const p=g.attributes.position;for(let i=0;i<p.count;i++){const y=p.getY(i)/l;p.setZ(i,droop*l*y*y)}g.computeVertexNormals()}return g}
+class Bag{constructor(){this.m=new Map()}
+  add(geo,mat,matrix){geo=geo.index?geo.toNonIndexed():geo.clone();geo.applyMatrix4(matrix);for(const k of Object.keys(geo.attributes))if(!['position','normal','uv'].includes(k))geo.deleteAttribute(k);
+    if(!this.m.has(mat))this.m.set(mat,[]);this.m.get(mat).push(geo)}
+  group(name){const g=new THREE.Group();g.name=name;for(const [mat,gs] of this.m){const mesh=new THREE.Mesh(mergeGeometries(gs),mat);mesh.name=name+'-'+mat.name;g.add(mesh)}return g}}
+const M4=()=>new THREE.Matrix4();
+function trs(pos,quat,sc=1){return M4().compose(pos,quat,new THREE.Vector3(sc,sc,sc))}
+function qYX(yaw,tilt){return new THREE.Quaternion().setFromEuler(new THREE.Euler(tilt,yaw,0,'YXZ'))}
+function qDir(d){return new THREE.Quaternion().setFromUnitVectors(UP,d.clone().normalize())}
+function segment(bag,a,b,r0,r1,mat){const d=b.clone().sub(a),L=d.length();const g=new THREE.CylinderGeometry(r1,r0,L,7,1,true);g.translate(0,L/2,0);bag.add(g,mat,trs(a,qDir(d)))}
+const PLANT_BUILD={
+  monstera(H,r){const b=new Bag(),st=pmat('tallo','#4E7A3E'),lf=pmat('hoja-monstera','#2C5B37',.6);
+    for(let i=0;i<10;i++){const yaw=i*2.4+r()*.4,tilt=.35+r()*.55,len=H*(.45+r()*.4);const q=qYX(yaw,tilt);
+      const tip=new THREE.Vector3(0,len,0).applyQuaternion(q);segment(b,new THREE.Vector3(),tip,.008,.005,st);
+      const g=leafGeo(H*.2,H*.36,.35);b.add(g,lf,trs(tip,qYX(yaw,tilt+.75+r()*.3)))}
+    return b},
+  sansevieria(H,r){const b=new Bag(),lf=pmat('hoja-sansevieria','#2F5634',.55);
+    for(let i=0;i<11;i++){const g=leafGeo(.045,H*(.65+r()*.35),-.05,8);b.add(g,lf,trs(new THREE.Vector3((r()-.5)*.08,0,(r()-.5)*.08),qYX(r()*6.28,r()*.22)))}return b},
+  kentia(H,r){const b=new Bag(),st=pmat('tallo-palma','#5D7A3F'),lf=pmat('hoja-palma','#3E6B35',.6);
+    for(let f=0;f<7;f++){const yaw=f*.9+r()*.3,dir=new THREE.Vector3(Math.sin(yaw),0,Math.cos(yaw)),side=new THREE.Vector3(-dir.z,0,dir.x);
+      const reach=H*(.35+r()*.2),tall=H*(.75+r()*.25);let prev=new THREE.Vector3();
+      for(let k=1;k<=14;k++){const t=k/14;const p=dir.clone().multiplyScalar(reach*t*t).add(new THREE.Vector3(0,tall*Math.sin(t*Math.PI*.62),0));
+        segment(b,prev,p,.007,.006,st);
+        if(t>.3){const T=p.clone().sub(prev).normalize();for(const sg of [-1,1]){const d=side.clone().multiplyScalar(sg).add(new THREE.Vector3(0,-.55,0)).add(T.clone().multiplyScalar(.5));
+          b.add(leafGeo(.012,H*.16*(1.15-t*.5),0,4),lf,trs(p,qDir(d)))}}prev=p}}
+    return b},
+  ficus(H,r){const b=new Bag(),tr=pmat('tronco','#6B5743'),lf=pmat('hoja-ficus','#2E5A31',.5);
+    segment(b,new THREE.Vector3(),new THREE.Vector3(.01,H*.9,0),.022,.012,tr);
+    for(let i=0;i<30;i++){const y=H*(.42+r()*.55),yaw=i*2.4,base=new THREE.Vector3(0,y,0),tilt=.6+r()*.7;
+      b.add(leafGeo(H*.1,H*.2,.25),lf,trs(base,qYX(yaw,tilt)))}return b},
+  strelitzia(H,r){const b=new Bag(),st=pmat('tallo-ave','#557A48'),lf=pmat('hoja-ave','#3B6A47',.55);
+    for(let i=0;i<8;i++){const yaw=i*2.3,tilt=.12+r()*.35,len=H*(.45+r()*.2);const q=qYX(yaw,tilt);const tip=new THREE.Vector3(0,len,0).applyQuaternion(q);
+      segment(b,new THREE.Vector3(),tip,.007,.006,st);b.add(leafGeo(H*.075,H*.42,.12),lf,trs(tip,qYX(yaw,tilt+.15)))}return b},
+  pennisetum(H,r){const b=new Bag(),lf=pmat('pasto','#9AA460',.75),fl=pmat('espiga','#D7C9A0',.9);
+    for(let i=0;i<80;i++){const yaw=r()*6.28,tilt=.08+r()*.75,l=H*(.6+r()*.4);b.add(leafGeo(.007,l,.5,4),lf,trs(new THREE.Vector3(),qYX(yaw,tilt)))}
+    for(let i=0;i<14;i++){const yaw=r()*6.28,tilt=.1+r()*.4;const q=qYX(yaw,tilt);const tip=new THREE.Vector3(0,H*1.05,0).applyQuaternion(q);
+      const g=new THREE.CapsuleGeometry(.012,.09,3,6);b.add(g,fl,trs(tip,q))}return b},
+  lavanda(H,r){const b=new Bag(),st=pmat('tallo-lavanda','#7E8F6E'),fl=pmat('flor-lavanda','#7A68A8',.9),lf=pmat('hoja-lavanda','#8A9A84',.85);
+    for(let i=0;i<26;i++)b.add(leafGeo(.006,H*.35*(.6+r()*.4),.3,3),lf,trs(new THREE.Vector3(),qYX(r()*6.28,.2+r()*.9)));
+    for(let i=0;i<40;i++){const q=qYX(r()*6.28,r()*.4);const tip=new THREE.Vector3(0,H*(.8+r()*.2),0).applyQuaternion(q);
+      segment(b,new THREE.Vector3(),tip,.002,.002,st);b.add(new THREE.CapsuleGeometry(.008,.06,2,6),fl,trs(tip,q))}return b},
+  buxus(H,r){const b=new Bag(),lf=pmat('buxus','#3E6935',.8);const g=new THREE.IcosahedronGeometry(H/2,4),p=g.attributes.position,v=new THREE.Vector3();
+    for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);const k=1+.045*(Math.sin(v.x*41)+Math.sin(v.y*37)+Math.sin(v.z*43));v.multiplyScalar(k);p.setXYZ(i,v.x,v.y,v.z)}g.computeVertexNormals();
+    b.add(g,lf,trs(new THREE.Vector3(0,H*.5,0),new THREE.Quaternion()));return b},
+  olivo(H,r){const b=new Bag(),tr=pmat('tronco-olivo','#5B4A3A',.95),lf=pmat('copa-olivo','#7D8F6A',.85);
+    const a=new THREE.Vector3(),m=new THREE.Vector3(.04,H*.42,.02),c=new THREE.Vector3(-.02,H*.6,0);segment(b,a,m,.035,.026,tr);segment(b,m,c,.026,.02,tr);
+    for(let i=0;i<5;i++){const yaw=i*1.3;const e=new THREE.Vector3(Math.sin(yaw)*H*.16,H*(.7+r()*.08),Math.cos(yaw)*H*.16);segment(b,c,e,.014,.008,tr)}
+    for(let i=0;i<11;i++){const yaw=r()*6.28,rad=H*(.05+r()*.15);const g=new THREE.IcosahedronGeometry(H*(.1+r()*.06),1),p=g.attributes.position,v=new THREE.Vector3();
+      for(let j=0;j<p.count;j++){v.fromBufferAttribute(p,j);v.multiplyScalar(1+.12*Math.sin(v.x*60+v.y*50+i));p.setXYZ(j,v.x,v.y*.8,v.z)}g.computeVertexNormals();
+      b.add(g,lf,trs(new THREE.Vector3(Math.sin(yaw)*rad,H*(.74+r()*.18),Math.cos(yaw)*rad),new THREE.Quaternion()))}return b},
+  agave(H,r){const b=new Bag(),lf=pmat('agave','#7E9AA2',.6);
+    for(let ring=0;ring<3;ring++)for(let i=0;i<7;i++){const yaw=i*.9+ring*.45,tilt=.35+ring*.35+r()*.1;b.add(leafGeo(.06,H*(1-ring*.18),-.15,6),lf,trs(new THREE.Vector3(),qYX(yaw,tilt)))}return b},
+  cactus(H,r){const b=new Bag(),c=pmat('cactus','#4E7A4B',.7),R=.065;
+    b.add(new THREE.CapsuleGeometry(R,H-2*R,6,12),c,trs(new THREE.Vector3(0,H/2,0),new THREE.Quaternion()));
+    b.add(new THREE.CapsuleGeometry(R*.75,H*.18,4,10),c,trs(new THREE.Vector3(.1,H*.42,0),qYX(0,0).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(0,0,Math.PI/2)))));
+    b.add(new THREE.CapsuleGeometry(R*.75,H*.25,4,10),c,trs(new THREE.Vector3(.17,H*.6,0),new THREE.Quaternion()));
+    b.add(new THREE.CapsuleGeometry(R*.65,H*.15,4,10),c,trs(new THREE.Vector3(-.09,H*.55,0),new THREE.Quaternion().setFromEuler(new THREE.Euler(0,0,-Math.PI/2))));
+    b.add(new THREE.CapsuleGeometry(R*.65,H*.18,4,10),c,trs(new THREE.Vector3(-.15,H*.68,0),new THREE.Quaternion()));return b},
+};
+const plantCache={};
+// Plantas realistas: se cargan solo al elegirlas; las hojas con transparencia se exportan en PNG para no perderla.
+const realCache={};
+function realPlant(p){return realCache[p.id]||(realCache[p.id]=loadGLB(p.real,'plantas').then(gl=>{const g=gl.scene;g.name='planta-'+p.id;
+  g.traverse(o=>{if(!o.isMesh)return;const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(m=>{const alpha=m.transparent||m.alphaTest>0;if(m.transparent){m.transparent=false;m.alphaTest=.5;m.depthWrite=true}m.side=THREE.DoubleSide;
+    ['map','normalMap','roughnessMap','metalnessMap','aoMap'].forEach(k=>{if(m[k])m[k].userData.mimeType=(k==='map'&&alpha)?'image/png':'image/jpeg'})})});return g}))}
+async function plantGroupAsync(id){if(SIN_PLANTAS)return null;const p=PLANTS.find(p=>p.id===id);if(p&&p.real)return (await realPlant(p)).clone();return plantGroup(id)}
+function plantGroup(id){if(id==='none')return null;if(!plantCache[id]){const p=PLANTS.find(p=>p.id===id);plantCache[id]=PLANT_BUILD[id](p.h,rng(hashStr(id))).group('planta-'+id)}return plantCache[id].clone()}
+
+/* ---------------- Escena y exportación GLB ---------------- */
+const exporter=new GLTFExporter();
+async function pieceGroup(it){const m=MODELS[it.m],s=m.sizes[it.s];const g=new THREE.Group();g.name=m.name+' '+s.k;
+  const pot=await potGroup(m,s,FINISHES[it.f].id);g.add(pot);const pl=await plantGroupAsync(PLANTS[it.p].id);if(pl){pl.position.y=pot.userData.soilY;g.add(pl)}
+  g.userData.w=s.d/100;return g}
+// Arma el conjunto: cada pieza se repite según su cantidad y se ordena con la disposición elegida.
+async function sceneFor(items,gap,layout='fila',qty=null){const root=new THREE.Group();root.name='conjunto';
+  const list=[];items.forEach((it,i)=>{for(let q=0;q<(qty?.[i]||1);q++)list.push(it)});
+  const parts=await Promise.all(list.map(pieceGroup));
+  parts.forEach((p,i)=>{p.userData.r=p.userData.w/2;p.userData.h=MODELS[list[i].m].sizes[list[i].s].h/100});
+  const pos=[];
+  if(layout==='fila'||parts.length<2){let x=0;parts.forEach(p=>{pos.push([x+p.userData.r,0]);x+=p.userData.w+gap})}
+  else if(layout==='escalonado'){const ord=parts.map((p,i)=>i).sort((a,b)=>parts[b].userData.h-parts[a].userData.h);
+    const dir=[Math.cos(-0.6),Math.sin(-0.6)];let t=0;ord.forEach((i,k)=>{const r=parts[i].userData.r;if(k)t+=r;pos[i]=[dir[0]*t,-dir[1]*t];t+=r+gap})}
+  else{ // grupo: la más alta atrás, las demás alrededor y hacia el frente, sin chocar
+    const ord=parts.map((p,i)=>i).sort((a,b)=>parts[b].userData.h-parts[a].userData.h);const placed=[];
+    ord.forEach((i,k)=>{const r=parts[i].userData.r;if(!k){pos[i]=[0,0];placed.push([0,0,r]);return}
+      let best=null;for(let a=0;a<360;a+=10){const ang=a*Math.PI/180;for(let d=0;d<4;d+=.02){const x=Math.sin(ang)*d,z=Math.cos(ang)*d;
+        if(z>-.05&&placed.every(([px,pz,pr])=>Math.hypot(x-px,z-pz)>=pr+r+gap*.5)){const score=d-z*.2;if(!best||score<best[0])best=[score,x,z];break}}}
+      pos[i]=[best[1],best[2]];placed.push([best[1],best[2],r])})}
+  let minX=1e9,maxX=-1e9,minZ=1e9,maxZ=-1e9;parts.forEach((p,i)=>{const r=p.userData.r;minX=Math.min(minX,pos[i][0]-r);maxX=Math.max(maxX,pos[i][0]+r);minZ=Math.min(minZ,pos[i][1]-r);maxZ=Math.max(maxZ,pos[i][1]+r)});
+  const cx=(minX+maxX)/2,cz=(minZ+maxZ)/2;parts.forEach((p,i)=>{p.position.set(pos[i][0]-cx,0,pos[i][1]-cz);root.add(p)});
+  root.userData.size=[maxX-minX,maxZ-minZ];return root}
+async function toGLB(obj){const buf=await exporter.parseAsync(obj,{binary:true,maxTextureSize:1024});return URL.createObjectURL(new Blob([buf],{type:'model/gltf-binary'}))}
+
+/* Miniaturas */
+let R3;function renderer(){if(R3)return R3;const r=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});r.setSize(360,360);r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.05;R3=r;return r}
+function thumb(obj,w=360,h=360,elev=.32){const r=renderer();r.setSize(w,h,false);const sc=new THREE.Scene();
+  sc.add(new THREE.HemisphereLight(0xffffff,0x8a8f88,1.6));const dl=new THREE.DirectionalLight(0xffffff,2.2);dl.position.set(2,3,2.5);sc.add(dl);sc.add(obj);
+  const box=new THREE.Box3().setFromObject(obj),c=box.getCenter(new THREE.Vector3()),sz=box.getSize(new THREE.Vector3());
+  const cam=new THREE.PerspectiveCamera(28,w/h,.01,50);const fit=Math.max(sz.y,sz.x*h/w,sz.z*h/w)*.5/Math.tan(THREE.MathUtils.degToRad(14))*1.12;
+  cam.position.set(c.x+fit*.45,c.y+fit*elev,c.z+fit*.9);cam.lookAt(c);r.render(sc,cam);const url=r.domElement.toDataURL('image/png');sc.remove(obj);return url}
+function swatchURL(id){const cv=finishCanvas(id),c=document.createElement('canvas');c.width=c.height=128;c.getContext('2d').drawImage(cv,0,0,256,256,0,0,128,128);return c.toDataURL('image/jpeg',.85)}
+
+/* ---------------- Estado ---------------- */
+const KEY='guablid-ar-v1';
+const state={items:[],draft:{m:0,s:1,f:0,p:0},edit:null,gap:.15,layout:'grupo',catType:'todas',plCat:'todas',qty:[],piezas:[],esp:{w:3,d:2.5},sel:new Set(),vista:'frontal',multi:false};
+// Las piezas acomodadas en "Tu espacio" (una por unidad, con su posición) y la lista del carrito (items + cantidades)
+// se mantienen sincronizadas: cualquier cambio en una se refleja en la otra.
+const keyOf=it=>`${it.m}.${it.s}.${it.f}.${it.p}`;
+let pzSeq=1;const newId=()=>'pz'+(pzSeq++);
+function syncToPiezas(){const want={};state.items.forEach((it,i)=>{const k=keyOf(it);want[k]=(want[k]||0)+(state.qty[i]||1)});
+  const have={};state.piezas.forEach(p=>{const k=keyOf(p);(have[k]=have[k]||[]).push(p)});
+  const libres=[];for(const k in have){const n=want[k]||0;while(have[k].length>n)libres.push(have[k].pop())}
+  const keep=new Set(Object.values(have).flat()),nuevas=[];
+  for(const k in want){const n=want[k]-(have[k]?.length||0);for(let j=0;j<n;j++){const [m,s,f,p]=k.split('.').map(Number),old=libres.shift();
+    nuevas.push({id:newId(),m,s,f,p,x:old?old.x:null,z:old?old.z:null,r:old?old.r||0:0})}}
+  state.piezas=state.piezas.filter(p=>keep.has(p)).concat(nuevas);
+  nuevas.forEach(pz=>{if(pz.x==null)placeFree(pz,null);else clampPz(pz)});
+  [...state.sel].forEach(id=>{if(!state.piezas.some(p=>p.id===id))state.sel.delete(id)})}
+function syncFromPiezas(){const items=[],qty=[],idx={};state.piezas.forEach(p=>{const k=keyOf(p);if(idx[k]==null){idx[k]=items.length;items.push({m:p.m,s:p.s,f:p.f,p:p.p});qty.push(0)}qty[idx[k]]++});
+  state.items=items;state.qty=qty}
+const radio=pz=>MODELS[pz.m].sizes[pz.s].d/200;
+function clampPz(pz){const r=radio(pz),W=state.esp.w/2,D=state.esp.d/2;pz.x=clamp(pz.x,-W+r,W-r>-W+r?W-r:-W+r);pz.z=clamp(pz.z,-D+r,D-r>-D+r?D-r:-D+r)}
+function libre(pz,x,z,ign){const r=radio(pz);return state.piezas.every(o=>o===pz||ign?.has(o.id)||o.x==null||Math.hypot(o.x-x,o.z-z)>=r+radio(o)+.04)}
+// Busca el lugar libre más cercano a un punto (o al centro), dentro del espacio.
+function placeFree(pz,pt){const r=radio(pz),W=state.esp.w/2-r,D=state.esp.d/2-r,x0=pt?pt[0]:0,z0=pt?pt[1]:0;
+  for(let d=0;d<8;d+=.04){const n=d?Math.max(8,Math.round(d*40)):1;for(let k=0;k<n;k++){const a=k/n*Math.PI*2,x=x0+Math.cos(a)*d,z=z0+Math.sin(a)*d;
+    if(Math.abs(x)<=Math.max(W,0)+1e-6&&Math.abs(z)<=Math.max(D,0)+1e-6&&libre(pz,x,z)){pz.x=x;pz.z=z;return true}}}
+  pz.x=x0;pz.z=z0;clampPz(pz);return false}
+function save(){syncToPiezas();try{localStorage.setItem(KEY,JSON.stringify({items:state.items,qty:state.qty,piezas:state.piezas.map(p=>[p.m,p.s,p.f,p.p,+p.x.toFixed(3),+p.z.toFixed(3),+(p.r||0).toFixed(3)]),esp:state.esp}))}catch(e){}}
+function load(){
+  const q=new URLSearchParams(location.search).get('p');
+  if(q){const its=q.split('-').map(s=>s.split('.').map(Number)).filter(a=>a.length>=4&&MODELS[a[0]]&&MODELS[a[0]].sizes[a[1]]&&FINISHES[a[2]]&&PLANTS[a[3]]);
+    if(its.length){state.items=its.map(a=>({m:a[0],s:a[1],f:a[2],p:a[3]}));state.qty=its.map(a=>a[4]||1);state.shared=true;return}}
+  try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&Array.isArray(d.items)){state.items=d.items.filter(i=>MODELS[i.m]&&FINISHES[i.f]&&PLANTS[i.p]);state.qty=state.items.map((_,i)=>d.qty?.[i]||1);
+    if(d.esp&&d.esp.w>0&&d.esp.d>0)state.esp={w:+d.esp.w,d:+d.esp.d};
+    if(Array.isArray(d.piezas))state.piezas=d.piezas.filter(a=>MODELS[a[0]]&&MODELS[a[0]].sizes[a[1]]&&FINISHES[a[2]]&&PLANTS[a[3]]).map(a=>({id:newId(),m:a[0],s:a[1],f:a[2],p:a[3],x:a[4],z:a[5],r:a[6]||0}));return}}catch(e){}
+  state.items=[{m:0,s:1,f:0,p:0},{m:1,s:1,f:0,p:0},{m:5,s:0,f:0,p:0}];state.qty=[1,1,1];state.example=true}
+const unit=it=>{if(SIN_PLANTAS)it.p=0;const m=MODELS[it.m],s=m.sizes[it.s];return Math.round(s.p*FINISHES[it.f].mult)+PLANTS[it.p].p};
+const dimsTxt=(m,s)=>`Ø${s.d} × ${s.h} cm`;
+const defSize=m=>Math.min(1,MODELS[m].sizes.length-1);
+// Una forma = un modelo; sus medidas son el mismo diseño a otra escala. Un set = todas las piezas de la colección.
+const formaOf=(m,k)=>MODELS[m].sizes[k].forma||'a';
+const formas=m=>[...new Set(MODELS[m].sizes.map((_,k)=>formaOf(m,k)))];
+const sizesOf=(m,f)=>MODELS[m].sizes.map((s,k)=>({s,k})).filter(o=>formaOf(m,o.k)===f);
+const repSize=(m,f)=>{const l=sizesOf(m,f);return l[Math.min(1,l.length-1)].k};
+const formaName=(m,f)=>{const M=MODELS[m];if(formas(m).length<2)return M.name;const l=sizesOf(m,f);return M.name+' '+l.map(o=>o.s.k).join('/')};
+const pieceName=(m,k)=>{const M=MODELS[m];return M.sizes.length>1?`${M.name} ${M.sizes[k].k}`:M.name};
+/* ---------------- Inventario (Google Sheets publicado como CSV) ---------------- */
+// Solo se publica el estado ("Disponible" / "Bajo pedido"), nunca la cantidad.
+const INV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vRES9aZkdC7ymF_Y1-XRqSnCf2adkdnluN9T8hNm_FRKuPrzAGsa9Vq7c2ziIaknWqGsulrmeD1FXIl/pub?gid=160559192&single=true&output=csv';
+const PLAZO='entrega por confirmar';
+const INV={};let invReady=false;
+const norm=t=>(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();
+const pieceCode=(m,k)=>norm(MODELS[m].id+'-'+MODELS[m].sizes[k].k);
+function parseCSV(t){const rows=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];
+  if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+  else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);rows.push(row);row=[];f=''}else f+=c}
+  if(f||row.length){row.push(f);rows.push(row)}return rows}
+async function loadInventory(){if(!INV_URL)return;try{const r=await fetch(INV_URL+(INV_URL.includes('?')?'&':'?')+'t='+Math.floor(Date.now()/3e5),{cache:'no-store'});if(!r.ok)return;
+  parseCSV(await r.text()).slice(1).forEach(([c,a,e])=>{c=norm(c);e=(e||'').trim();if(!c||!e)return;(INV[c]=INV[c]||{})[norm(a)]=e});invReady=true}catch(e){}}
+// Estado de una pieza; si se indica acabado, se usa la fila de ese acabado y, si no hay, la general.
+function stockOf(m,k,finIdx){const r=INV[pieceCode(m,k)];if(!r)return null;const fn=finIdx!=null?norm(FINISHES[finIdx].name):'',fo=finIdx!=null&&FINISHES[finIdx].old?norm(FINISHES[finIdx].old):'';
+  const e=(fn&&r[fn])||(fo&&r[fo])||r['']||(fn?null:Object.values(r).find(v=>/^disp/i.test(v))||Object.values(r)[0]);return e?(/^disp/i.test(e)?'ok':'pedido'):null}
+const stockTxt=st=>st==='ok'?'Disponible':st==='pedido'?'Bajo pedido · '+PLAZO:'';
+const stockTag=(st,cls='')=>st?`<span class="stock ${st} ${cls}">${cls==='mini'||cls==='card'?(st==='ok'?'Disponible':'Bajo pedido'):stockTxt(st)}</span>`:'';
+const itemLine=it=>{const m=MODELS[it.m],s=m.sizes[it.s];return `${pieceName(it.m,it.s)} · ${dimsTxt(m,s)} · ${FINISHES[it.f].name}${it.p&&!SIN_PLANTAS?' · '+PLANTS[it.p].name:''}`};
+
+/* ---------------- Vistas ---------------- */
+const VIEWS=['catalogo','configurar','proyecto','cotizacion','taller'];
+// Taller: solo para el equipo (se activa con ?equipo=gua-taller).
+const EQUIPO=(()=>{try{return /[?&]equipo=gua-taller(&|$)/.test(location.search)||localStorage.getItem('guablid-equipo')==='1'}catch(e){return /[?&]equipo=gua-taller(&|$)/.test(location.search)}})();
+if(EQUIPO){const a=document.querySelector('nav.bar a[data-v="taller"]');if(a)a.hidden=false}else document.querySelector('nav.bar .in').style.gridTemplateColumns='repeat(3,1fr)';
+function route(){let v=(location.hash||'#catalogo').slice(1);if(!VIEWS.includes(v)||(v==='taller'&&!EQUIPO))v='catalogo';
+  VIEWS.forEach(n=>$('#v-'+n).hidden=n!==v);
+  document.querySelectorAll('nav.bar a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===v||(v==='configurar'&&a.dataset.v==='catalogo')));
+  document.querySelectorAll('nav.bar a').forEach(a=>{if(a.hasAttribute('aria-current'))a.setAttribute('aria-current','page')});
+  if(v==='configurar')renderCfg(true);if(v==='proyecto')renderPrj();if(v==='cotizacion'){renderQuote();setTimeout(warmPdf,300)}window.scrollTo(0,0)}
+function counts(){const n=state.qty.reduce((a,b)=>a+b,0);const b=$('#navCount');b.hidden=!state.items.length;b.textContent=n;$('#topCount').textContent=state.items.length?`${n} pieza${n>1?'s':''} en tu espacio`:''}
+
+/* Catálogo */
+const thumbs={};
+function renderCatalog(){const f=$('#catFilters');f.innerHTML='';TYPES.forEach(([k,n])=>{const b=document.createElement('button');b.className='chip';b.textContent=n;b.setAttribute('aria-pressed',state.catType===k);b.onclick=()=>{state.catType=k;renderCatalog()};f.appendChild(b)});
+  const g=$('#catGrid');g.innerHTML='';const grid=document.createElement('div');grid.className='grid';g.appendChild(grid);
+  MODELS.forEach((m,i)=>{if(state.catType!=='todas'&&!m.tags.includes(state.catType))return;
+    const fs=formas(i),n=m.sizes.length;
+    fs.forEach(f=>{const l=sizesOf(i,f),k=repSize(i,f),c=document.createElement('button');c.className='card';
+      const medidas=l.length>1?'Medidas '+l.map(o=>o.s.k).join(' · '):dimsTxt(m,l[0].s);
+      const setTxt=n>1?(fs.length>1?`Set ${m.name} · ${n} piezas distintas`:`Set de ${n} medidas`):'';
+      c.innerHTML=`<div class="ph"><img alt="" src="${thumbs['m'+i+'-'+k]}"></div><div class="meta"><span class="nm">${formaName(i,f)}</span><span class="ms">${medidas}</span>${setTxt?`<span class="set">${setTxt}</span>`:''}${SIN_PRECIOS?'':`<span class="pr">${l.length>1?'desde ':''}${money(Math.min(...l.map(o=>o.s.p)))}</span>`}${(()=>{const sts=l.map(o=>stockOf(i,o.k)).filter(Boolean);return sts.length?stockTag(sts.includes('ok')?'ok':'pedido','card'):''})()}</div>`;
+      c.onclick=()=>{state.draft={m:i,s:k,f:state.draft.f,p:state.draft.p};state.edit=null;location.hash='configurar'};grid.appendChild(c)})})}
+
+/* Configurador */
+let cfgTimer,cfgURL;
+function arBlock(el,mv){el.innerHTML='';if(mv.canActivateAR)return;
+  const link=shareLink();const wrap=document.createElement('div');wrap.className='arinfo';
+  wrap.innerHTML=`<div class="qr" aria-hidden="true"></div><div style="display:flex;flex-direction:column;gap:6px;min-width:0"><b>Para verla en tu espacio, abre esta página en el celular</b><span class="hint">${inFrame?'Dentro de Claude la cámara está bloqueada. La realidad aumentada funciona cuando la página se publica en un sitio propio y se abre en Chrome (Android) o Safari (iPhone).':'Escanea el código con la cámara del celular. Funciona en Chrome para Android y Safari para iPhone.'}</span></div>`;
+  el.appendChild(wrap);try{new QRCode(wrap.querySelector('.qr'),{text:link,width:240,height:240,colorDark:'#1B211F',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.L})}catch(e){wrap.querySelector('.qr').remove()}}
+function renderCfg(full){const d=state.draft,m=MODELS[d.m],s=m.sizes[d.s];
+  $('#cfgName').textContent=pieceName(d.m,d.s);$('#cfgDesc').textContent=m.desc;$('#cfgDims').textContent=dimsTxt(m,s);
+  $('#cfgEditing').textContent=state.edit!=null?'Editando pieza del proyecto':'';$('#cfgAdd').textContent=state.edit!=null?'Guardar cambios':'Agregar al conjunto';
+  const fA=formaOf(d.m,d.s),same=sizesOf(d.m,fA);$('#cfgSizesBlock').hidden=same.length<2;
+  const sz=$('#cfgSizes');sz.innerHTML='';same.forEach(({s:x,k:i})=>{const b=document.createElement('button');b.className='opt';b.setAttribute('aria-pressed',i===d.s);b.innerHTML=`<span class="k">${x.k}</span><span class="v">${dimsTxt(m,x)}</span>${stockTag(stockOf(d.m,i,d.f),'mini')}`;b.onclick=()=>{d.s=i;renderCfg()};sz.appendChild(b)});
+  const others=formas(d.m);$('#cfgSetBlock').hidden=others.length<2;$('#cfgSetTitle').textContent=`Las ${others.length} piezas del set ${m.name}`;
+  const sl=$('#cfgSetList');sl.innerHTML='';others.forEach(f=>{const k=f===fA?d.s:repSize(d.m,f);const b=document.createElement('button');b.className='setp';b.setAttribute('aria-current',f===fA);b.innerHTML=`<img alt="" src="${thumbs['m'+d.m+'-'+k]}"><span>${pieceName(d.m,k)}<br><span class="hint">${dimsTxt(m,m.sizes[k])}</span></span>`;b.onclick=()=>{d.s=k;renderCfg()};sl.appendChild(b)});
+  const fs=$('#cfgFins');fs.innerHTML='';FINISHES.forEach((f,i)=>{if(f.oculto)return;const b=document.createElement('button');b.className='sw';b.setAttribute('aria-pressed',i===d.f);b.innerHTML=`<img alt="" src="${f.photo?TBASE()+'sw-'+f.photo+'.jpg':(f.sw||(f.sw=swatchURL(f.id)))}"><span>${f.name.replace('Vitrificado ','Vitrif. ')}</span>`;b.title=f.name;b.onclick=()=>{d.f=i;renderCfg()};fs.appendChild(b)});
+  $('#cfgFinName').textContent=FINISHES[d.f].oculto?'Elige uno':FINISHES[d.f].name;{const g=FINISHES[d.f].grp,t=g&&GRP_DESC[g];$('#cfgFinDesc').innerHTML=t?`<b>${g}:</b> ${t}`:'';$('#cfgFinDesc').hidden=!t}$('#cfgPlName').textContent=PLANTS[d.p].name+(d.p?` · ${Math.round(PLANTS[d.p].h*100)} cm aprox.`:'');
+  const pf=$('#plFilters');pf.innerHTML='';PCATS.forEach(([k,n])=>{const b=document.createElement('button');b.className='chip';b.textContent=n;b.setAttribute('aria-pressed',state.plCat===k);b.onclick=()=>{state.plCat=k;renderCfg()};pf.appendChild(b)});
+  const pl=$('#cfgPlants');pl.innerHTML='';PLANTS.forEach((p,i)=>{if(p.id!=='none'&&state.plCat!=='todas'&&(state.plCat==='realistas'?!p.real:p.cat!==state.plCat))return;const b=document.createElement('button');b.className='pl';b.setAttribute('aria-pressed',i===d.p);
+    b.innerHTML=`<div class="img">${p.id==='none'?'<span class="hint" style="font-size:12px;text-align:center;padding:6px">Solo la pieza</span>':`<img alt="" src="${p.real?MBASE.replace(/modelos\/$/,'plantas/')+'th-'+p.id+'.png':thumbs['p'+i]}">`}</div><b>${p.name}${p.real?' <span class="real">realista</span>':''}</b><i>${p.h?Math.round(p.h*100)+' cm':''}${p.p?' · +'+money(p.p):''}</i>`;b.onclick=()=>{d.p=i;renderCfg()};pl.appendChild(b)});
+  $('#cfgPrice').textContent=SIN_PRECIOS?'':money(unit(d));$('#cfgPrLbl').hidden=SIN_PRECIOS;$('#cfgStock').innerHTML=stockTag(stockOf(d.m,d.s,d.f),'blk');$('#arCartPrice').textContent=SIN_PRECIOS?'':money(unit(d));$('#arCartTxt').textContent='Agregar al carrito';
+  const sb=$('#cfgSet');sb.hidden=m.sizes.length<2||state.edit!=null;sb.textContent=`Agregar el set completo (${m.sizes.length} piezas)`;
+  clearTimeout(cfgTimer);$('#cfgBusy').hidden=false;cfgTimer=setTimeout(async()=>{const url=await toGLB(await sceneFor([d],0));const mv=$('#mvCfg');if(cfgURL)URL.revokeObjectURL(cfgURL);cfgURL=url;mv.src=url+qlHash(d);$('#cfgBusy').hidden=true},full?0:120)}
+$('#cfgBack').onclick=()=>location.hash=state.edit!=null?'proyecto':'catalogo';
+// Una pieza no se agrega sin acabado elegido (el concreto crudo es solo la vista inicial).
+const sinAcabado=f=>!FINISHES[f]||!!FINISHES[f].oculto;
+function pedirAcabado(){const b=$('#cfgFins').closest('.block');b.scrollIntoView({behavior:'smooth',block:'center'});b.classList.remove('need');void b.offsetWidth;b.classList.add('need');toast('Elige un acabado antes de agregar la pieza')}
+$('#cfgAdd').onclick=()=>{if(sinAcabado(state.draft.f)){pedirAcabado();return}const it={...state.draft};if(state.edit!=null){state.items[state.edit]=it;toast('Pieza actualizada')}else{if(state.example){state.items=[];state.qty=[];state.example=false}state.items.push(it);state.qty.push(1);toast('Agregada al conjunto')}
+  state.edit=null;save();counts();location.hash='proyecto'};
+$('#cfgSet').onclick=()=>{const d=state.draft,m=MODELS[d.m];if(sinAcabado(d.f)){pedirAcabado();return}if(state.example){state.items=[];state.qty=[];state.example=false}
+  m.sizes.forEach((_,k)=>{state.items.push({m:d.m,s:k,f:d.f,p:0});state.qty.push(1)});save();counts();toast(`Set ${m.name} agregado al conjunto`);location.hash='proyecto'};
+// Carrito desde la cámara: en iPhone, Quick Look muestra un botón con nombre y precio (los datos viajan en el enlace del modelo);
+// en Android, el botón flotante de la cámara. Ambos agregan la pieza sin salir de la cámara.
+function qlHash(d){const e=encodeURIComponent,F=FINISHES[d.f],P=PLANTS[d.p];
+  return '#callToAction='+e('Agregar al carrito')+'&checkoutTitle='+e(pieceName(d.m,d.s))+'&checkoutSubtitle='+e(F.name+(d.p&&!SIN_PLANTAS?' · '+P.name:'')+(stockOf(d.m,d.s,d.f)?' · '+stockTxt(stockOf(d.m,d.s,d.f)):''))+(SIN_PRECIOS?'':'&price='+e(money(unit(d))))}
+function addFromAR(){const it={...state.draft};if(sinAcabado(it.f)){$('#arCartTxt').textContent='Primero elige un acabado';toast('Elige un acabado antes de agregar la pieza');return}if(state.example){state.items=[];state.qty=[];state.example=false}
+  const i=state.items.findIndex(x=>x.m===it.m&&x.s===it.s&&x.f===it.f&&x.p===it.p);if(i>=0)state.qty[i]=(state.qty[i]||1)+1;else{state.items.push(it);state.qty.push(1)}
+  save();counts();const b=$('#arCart');b.classList.add('ok');$('#arCartTxt').textContent='Agregado al carrito';setTimeout(()=>{b.classList.remove('ok');$('#arCartTxt').textContent='Agregar otra'},1800);toast(pieceName(it.m,it.s)+' agregada al carrito')}
+$('#arCart').addEventListener('click',e=>{e.stopPropagation();addFromAR()});
+$('#arCart').addEventListener('pointerdown',e=>e.stopPropagation());
+$('#arCart').addEventListener('beforexrselect',e=>e.preventDefault());
+$('#mvCfg').addEventListener('quick-look-button-tapped',addFromAR);
+$('#cfgAR').onclick=()=>activate($('#mvCfg'),$('#cfgArInfo'));
+$('#mvCfg').addEventListener('load',()=>arBlock($('#cfgArInfo'),$('#mvCfg')));
+
+async function activate(mv,info){if(mv.canActivateAR){try{await mv.activateAR()}catch(e){arBlock(info,mv)}}else{arBlock(info,mv);info.scrollIntoView({behavior:'smooth',block:'nearest'})}}
+
+/* Proyecto */
+/* ---------------- Tu espacio ---------------- */
+const ESP={r:null,scene:null,cam3:null,camP:null,ctl:null,piso:null,objs:new Map(),ray:new THREE.Raycaster(),loop:false,arURL:null,arKey:'',arT:null};
+const PISO_Y=new THREE.Plane(new THREE.Vector3(0,1,0),0);
+function espInit(){if(ESP.r)return;const cv=$('#espCanvas');
+  const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.outputColorSpace=THREE.SRGBColorSpace;
+  r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.05;r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.setClearColor(0x231F20);ESP.r=r;
+  const sc=new THREE.Scene();ESP.scene=sc;sc.add(new THREE.HemisphereLight(0xffffff,0x6d7068,1.35));
+  const dl=new THREE.DirectionalLight(0xffffff,2.3);dl.position.set(1.6,8,2.4);dl.castShadow=true;dl.shadow.mapSize.set(2048,2048);dl.shadow.bias=-.0004;dl.shadow.radius=4;sc.add(dl);sc.add(dl.target);ESP.dl=dl;
+  ESP.cam3=new THREE.PerspectiveCamera(34,1,.05,200);ESP.camP=new THREE.OrthographicCamera(-1,1,1,-1,.1,100);
+  const ctl=new OrbitControls(ESP.cam3,cv);ctl.enablePan=false;ctl.enableDamping=true;ctl.dampingFactor=.12;ctl.minPolarAngle=.15;ctl.maxPolarAngle=1.38;ESP.ctl=ctl;
+  new ResizeObserver(()=>espSize()).observe($('#espStage'));
+  cv.addEventListener('pointerdown',espDown,{capture:true});cv.addEventListener('pointermove',espMove);cv.addEventListener('pointerup',espUp);cv.addEventListener('pointercancel',espUp);
+  espPiso();espSize()}
+function espSize(){if(!ESP.r)return;const st=$('#espStage'),w=st.clientWidth||800,h=st.clientHeight||500;ESP.r.setSize(w,h,false);ESP.cam3.aspect=w/h;ESP.cam3.updateProjectionMatrix();espCamP();if(!ESP.anim&&ESP.ctl&&!ESP.movida)espVista(state.vista,false)}
+function espCamP(){const c=ESP.camP,st=$('#espStage'),asp=(st.clientWidth||800)/(st.clientHeight||500),W=state.esp.w/2+.35,D=state.esp.d/2+.35;
+  let hw=W,hd=D;if(hw/hd>asp)hd=hw/asp;else hw=hd*asp;c.left=-hw;c.right=hw;c.top=hd;c.bottom=-hd;c.position.set(0,20,0);c.up.set(0,0,-1);c.lookAt(0,0,0);c.updateProjectionMatrix()}
+// Vistas rápidas: la cámara se ubica de frente, atrás o a un lado del espacio (o en diagonal), con una transición suave.
+const VISTAS={frontal:0,der:Math.PI/2,trasera:Math.PI,izq:-Math.PI/2};
+function vistaPos(v){const W=state.esp.w,D=state.esp.d,hmax=Math.max(.8,...state.piezas.map(p=>MODELS[p.m].sizes[p.s].h/100)),tgt=new THREE.Vector3(0,hmax*.42,0);
+  if(v==='3d'){const dist=Math.max(W,D)*1.15+1.6;return {pos:new THREE.Vector3(dist*.42,dist*.78,dist*.86),tgt:new THREE.Vector3(0,.3,0)}}
+  const az=VISTAS[v]??0,lat=v==='izq'||v==='der',ancho=lat?D:W,prof=lat?W:D,asp=ESP.cam3.aspect||1.6,tv=Math.tan(THREE.MathUtils.degToRad(17)),th=tv*asp;
+  const dist=Math.max((ancho/2+.45)/th,(hmax*.62+.25)/tv)+prof/2,el=THREE.MathUtils.degToRad(15);
+  return {pos:new THREE.Vector3(Math.sin(az)*Math.cos(el)*dist,tgt.y+Math.sin(el)*dist,Math.cos(az)*Math.cos(el)*dist),tgt}}
+function espVista(v,anim){if(!ESP.ctl||v==='planta')return;const {pos,tgt}=vistaPos(v),c=ESP.cam3;ESP.ctl.minDistance=1.2;ESP.ctl.maxDistance=Math.max(state.esp.w,state.esp.d)*3+4;
+  if(!anim){c.position.copy(pos);ESP.ctl.target.copy(tgt);ESP.ctl.update();ESP.anim=null;return}
+  ESP.anim={t0:performance.now(),p0:c.position.clone(),q0:ESP.ctl.target.clone(),p1:pos,q1:tgt}}
+function espAnim(){const a=ESP.anim;if(!a)return;let t=Math.min(1,(performance.now()-a.t0)/450);t=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+  ESP.cam3.position.lerpVectors(a.p0,a.p1,t);ESP.ctl.target.lerpVectors(a.q0,a.q1,t);if(t>=1)ESP.anim=null}
+// Piso del espacio: medidas reales, cuadrícula de 50 cm y 1 m, borde claro.
+function espPiso(){const sc=ESP.scene;if(ESP.piso){sc.remove(ESP.piso);ESP.piso.traverse(o=>{o.geometry?.dispose()})}
+  const W=state.esp.w,D=state.esp.d,g=new THREE.Group();
+  const suelo=new THREE.Mesh(new THREE.PlaneGeometry(W,D),new THREE.MeshStandardMaterial({color:0x353b40,roughness:1}));suelo.rotation.x=-Math.PI/2;suelo.receiveShadow=true;suelo.name='suelo';g.add(suelo);
+  const lin=(pts,op,col=0xF4EFE4)=>{const geo=new THREE.BufferGeometry().setFromPoints(pts);const m=new THREE.LineBasicMaterial({color:col,transparent:true,opacity:op});return new THREE.LineSegments(geo,m)};
+  const fino=[],grueso=[],y=.002;
+  for(let x=-W/2;x<=W/2+1e-6;x+=.5){const a=Math.abs((x+W/2)%1)<1e-6||Math.abs((x+W/2)%1-1)<1e-6;(a?grueso:fino).push(new THREE.Vector3(x,y,-D/2),new THREE.Vector3(x,y,D/2))}
+  for(let z=-D/2;z<=D/2+1e-6;z+=.5){const a=Math.abs((z+D/2)%1)<1e-6||Math.abs((z+D/2)%1-1)<1e-6;(a?grueso:fino).push(new THREE.Vector3(-W/2,y,z),new THREE.Vector3(W/2,y,z))}
+  g.add(lin(fino,.06));g.add(lin(grueso,.14));
+  const b=[[-W/2,-D/2],[W/2,-D/2],[W/2,D/2],[-W/2,D/2]].map(([x,z])=>new THREE.Vector3(x,.004,z));g.add(lin([b[0],b[1],b[1],b[2],b[2],b[3],b[3],b[0]],.55));
+  sc.add(g);ESP.piso=g;const sh=ESP.dl.shadow.camera,m=Math.max(W,D)/2+1.5;sh.left=-m;sh.right=m;sh.top=m;sh.bottom=-m;sh.near=.5;sh.far=30;sh.updateProjectionMatrix();
+  espCamP();espVista(state.vista,false)}
+// Objetos 3D de cada pieza (se reconstruyen solo si cambia el modelo, la medida o el acabado).
+let espBuild=0;
+async function espUpdate(){espInit();const run=++espBuild;$('#espBusy').hidden=false;
+  for(const [id,o] of ESP.objs){const pz=state.piezas.find(p=>p.id===id);if(!pz||o.key!==keyOf(pz)){ESP.scene.remove(o.g);ESP.objs.delete(id)}}
+  for(const pz of state.piezas){if(ESP.objs.has(pz.id))continue;const key=keyOf(pz);
+    let g;try{g=await pieceGroup(pz)}catch(e){continue}if(run!==espBuild&&!state.piezas.includes(pz))continue;
+    g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});g.userData.pzId=pz.id;
+    const r=radio(pz),anillo=new THREE.Mesh(new THREE.RingGeometry(r+.03,r+.065,56),new THREE.MeshBasicMaterial({color:0xF2DC32,transparent:true,opacity:.95}));
+    anillo.rotation.x=-Math.PI/2;anillo.position.y=.006;anillo.visible=false;
+    const o={g,key,anillo,pz};const cont=new THREE.Group();cont.add(g);cont.add(anillo);o.g=cont;cont.userData.pzId=pz.id;
+    if(ESP.objs.has(pz.id)){ESP.scene.remove(ESP.objs.get(pz.id).g)}ESP.objs.set(pz.id,o);ESP.scene.add(cont)}
+  espPos();if(run===espBuild)$('#espBusy').hidden=true;espInfo();espARPrep()}
+function espPos(){for(const [id,o] of ESP.objs){const pz=state.piezas.find(p=>p.id===id);if(!pz)continue;o.g.position.set(pz.x,0,pz.z);o.g.children[0].rotation.y=pz.r||0;o.anillo.visible=state.sel.has(id)}}
+function espInfo(){const n=state.piezas.length;$('#espVacio').hidden=n>0;$('#espInfo').textContent=`${String(state.esp.w).replace('.',',')} × ${String(state.esp.d).replace('.',',')} m${n?` · ${n} pieza${n>1?'s':''}`:''}`}
+function espLoop(){if(ESP.loop)return;ESP.loop=true;const tick=()=>{if($('#v-proyecto').hidden){ESP.loop=false;return}
+  if(state.vista!=='planta'){espAnim();ESP.ctl.update()}ESP.r.render(ESP.scene,state.vista==='planta'?ESP.camP:ESP.cam3);requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+function espCam(){return state.vista==='planta'?ESP.camP:ESP.cam3}
+function ndc(e){const rc=$('#espCanvas').getBoundingClientRect();return new THREE.Vector2((e.clientX-rc.left)/rc.width*2-1,-((e.clientY-rc.top)/rc.height)*2+1)}
+function pisoEn(cx,cy){const rc=$('#espCanvas').getBoundingClientRect();ESP.ray.setFromCamera(new THREE.Vector2((cx-rc.left)/rc.width*2-1,-((cy-rc.top)/rc.height)*2+1),espCam());const p=new THREE.Vector3();return ESP.ray.ray.intersectPlane(PISO_Y,p)?[p.x,p.z]:null}
+function piezaEn(e){ESP.ray.setFromCamera(ndc(e),espCam());const hits=ESP.ray.intersectObjects([...ESP.objs.values()].map(o=>o.g.children[0]),true);
+  for(const h of hits){let o=h.object;while(o&&o.userData.pzId==null)o=o.parent;if(o)return o.userData.pzId}return null}
+let drag=null,down=null;
+function espDown(e){if(e.button>0)return;const id=piezaEn(e);down={x:e.clientX,y:e.clientY,id};
+  if(!id)return;ESP.ctl.enabled=false;e.stopPropagation();
+  if(state.multi||e.shiftKey||e.metaKey||e.ctrlKey){if(state.sel.has(id))state.sel.delete(id);else state.sel.add(id)}else if(!state.sel.has(id))state.sel=new Set([id]);
+  const p0=pisoEn(e.clientX,e.clientY);if(!p0||!state.sel.has(id)){espPos();renderSel();return}
+  drag={p0,ids:[...state.sel],o:Object.fromEntries([...state.sel].map(i=>{const pz=state.piezas.find(p=>p.id===i);return [i,[pz.x,pz.z]]})),movio:false};
+  $('#espCanvas').setPointerCapture(e.pointerId);espPos();renderSel()}
+function espMove(e){if(!drag){$('#espCanvas').classList.toggle('sobre',e.pointerType==='mouse'&&!!piezaEn(e));return}
+  const p=pisoEn(e.clientX,e.clientY);if(!p)return;const dx=p[0]-drag.p0[0],dz=p[1]-drag.p0[1];if(Math.hypot(dx,dz)>.01)drag.movio=true;
+  const grupo=new Set(drag.ids);
+  for(const id of drag.ids){const pz=state.piezas.find(q=>q.id===id);if(!pz)continue;const [ox,oz]=drag.o[id];let x=ox+dx,z=oz+dz;
+    const tmp={...pz,x,z};clampPz(tmp);x=tmp.x;z=tmp.z;
+    // no se enciman: si choca con otra pieza (que no se está moviendo), se empuja hacia afuera
+    for(let it=0;it<4;it++)for(const o of state.piezas){if(grupo.has(o.id))continue;const dd=Math.hypot(x-o.x,z-o.z),min=radio(pz)+radio(o)+.02;
+      if(dd<min){const ux=dd?(x-o.x)/dd:1,uz=dd?(z-o.z)/dd:0;x=o.x+ux*min;z=o.z+uz*min;const t2={...pz,x,z};clampPz(t2);x=t2.x;z=t2.z}}
+    pz.x=x;pz.z=z}
+  espPos()}
+function espUp(e){const fueClick=down&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<6;
+  if(drag){drag=null;try{$('#espCanvas').releasePointerCapture(e.pointerId)}catch(_){}save();espARPrep()}
+  else if(fueClick&&!down.id&&state.sel.size){state.sel.clear();espPos();renderSel()}
+  ESP.ctl.enabled=state.vista!=='planta';down=null}
+// Bandeja: arrastrar una pieza hacia el espacio (o tocarla para que caiga al centro).
+function renderTray(){const T=$('#espTray');if(T.dataset.ok)return;T.dataset.ok=1;
+  MODELS.forEach((m,i)=>{const k=defSize(i),c=document.createElement('button');c.type='button';c.className='esp-card';c.dataset.m=i;
+    c.innerHTML=`<img alt="" draggable="false"><span>${m.name}</span><i>${m.sizes.length>1?m.sizes.map(x=>x.k).join(' · '):dimsTxt(m,m.sizes[k])}</i>`;T.appendChild(c);
+    const im=c.querySelector('img'),src=thumbs['m'+i+'-'+k];if(src)im.src=src;else itemImg({m:i,s:k,f:0,p:0},200).then(u=>im.src=u).catch(()=>{});
+    c.addEventListener('pointerdown',trayDown)})}
+let td=null;
+function trayDown(e){if(e.button>0)return;const c=e.currentTarget;td={x:e.clientX,y:e.clientY,m:+c.dataset.m,c,id:e.pointerId,drag:false,ghost:null};
+  if(e.pointerType==='mouse')e.preventDefault()}
+window.addEventListener('pointermove',e=>{if(!td||e.pointerId!==td.id)return;const dx=e.clientX-td.x,dy=e.clientY-td.y;
+  if(!td.drag){const listo=e.pointerType==='mouse'?Math.hypot(dx,dy)>6:(-dy>12&&Math.abs(dy)>Math.abs(dx)*1.2);if(!listo)return;
+    td.drag=true;const g=document.createElement('div');g.className='esp-ghost';g.innerHTML=`<img alt="" src="${td.c.querySelector('img').src}">`;document.body.appendChild(g);td.ghost=g}
+  e.preventDefault();td.ghost.style.left=e.clientX+'px';td.ghost.style.top=e.clientY+'px';
+  const rc=$('#espStage').getBoundingClientRect();$('#espStage').classList.toggle('drop',e.clientX>rc.left&&e.clientX<rc.right&&e.clientY>rc.top&&e.clientY<rc.bottom)},{passive:false});
+function trayEnd(e){if(!td||e.pointerId!==td.id)return;const t=td;td=null;$('#espStage').classList.remove('drop');if(t.ghost)t.ghost.remove();
+  if(e.type==='pointercancel')return;
+  if(!t.drag){if(Math.hypot(e.clientX-t.x,e.clientY-t.y)<8)addPieza(t.m,null);return}
+  const rc=$('#espStage').getBoundingClientRect();if(e.clientX>rc.left&&e.clientX<rc.right&&e.clientY>rc.top&&e.clientY<rc.bottom)addPieza(t.m,pisoEn(e.clientX,e.clientY))}
+window.addEventListener('pointerup',trayEnd);window.addEventListener('pointercancel',trayEnd);
+function addPieza(m,pt){if(state.example){state.items=[];state.qty=[];state.piezas=[];state.example=false}
+  const pz={id:newId(),m,s:defSize(m),f:0,p:0,x:0,z:0,r:0};if(!placeFree(pz,pt))toast('No hay más lugar libre: agranda tu espacio');
+  state.piezas.push(pz);state.sel=new Set([pz.id]);syncFromPiezas();save();counts();espUpdate();renderSel()}
+// Panel de la selección: medida, acabado, girar, duplicar, quitar.
+function renderSel(){const P=$('#espSel'),sel=state.piezas.filter(p=>state.sel.has(p.id)),n=state.piezas.length,faltan=state.piezas.filter(p=>sinAcabado(p.f));
+  const multi=`<button class="chip" id="selMulti" aria-pressed="${state.multi}">Selección múltiple</button>`;
+  if(!sel.length){P.innerHTML=n?`<div class="tit"><b>Toca una pieza para seleccionarla</b>${multi}</div>
+      <p class="hint">Arrástrala para moverla. Con varias seleccionadas, se mueven juntas y el acabado se aplica a todas.</p>
+      <div class="row"><button class="btn small" id="selTodas">Seleccionar todas</button>${faltan.length?`<button class="btn small" id="selFaltan" style="border-color:var(--acento);color:var(--acento)">Sin acabado (${faltan.length})</button>`:''}</div>`
+    :`<p class="hint">Tu espacio está vacío. Arrastra una pieza desde la lista de piezas, debajo del espacio, o tócala para agregarla.</p>`;
+  }else{const mods=[...new Set(sel.map(p=>p.m))],uno=mods.length===1?MODELS[mods[0]]:null,fins=[...new Set(sel.map(p=>p.f))],fUno=fins.length===1?fins[0]:null;
+    const nombres=sel.map(p=>pieceName(p.m,p.s)+(sinAcabado(p.f)?' <span class="falta">(sin acabado)</span>':' · '+FINISHES[p.f].name));
+    P.innerHTML=`<div class="tit"><b>${sel.length===1?'1 pieza seleccionada':sel.length+' piezas seleccionadas'}</b>${multi}</div>
+      <p class="nombres">${nombres.length>4?nombres.slice(0,4).join(', ')+` y ${nombres.length-4} más`:nombres.join(', ')}</p>
+      ${uno&&uno.sizes.length>1?`<div class="block"><h3>Medida</h3><div class="sizes" id="selSizes"></div></div>`:''}
+      <div class="block"><h3>Acabado · <b>${fUno==null?'Varios':FINISHES[fUno].oculto?'Elige uno':FINISHES[fUno].name}</b></h3><div class="swatches" id="selFins"></div>
+        <p class="hint fin-desc" id="selFinDesc" hidden></p></div>
+      <div class="row"><button class="btn small" id="selGirar">Girar</button><button class="btn small" id="selDup">Duplicar</button><button class="btn small" id="selQuitar">Quitar</button><button class="btn small" id="selTodas">Seleccionar todas</button><button class="btn small" id="selListo">Listo</button></div>`;
+    if(uno&&uno.sizes.length>1){const sz=$('#selSizes');uno.sizes.forEach((x,k)=>{const b=document.createElement('button');b.className='opt';b.setAttribute('aria-pressed',sel.every(p=>p.s===k));
+      b.innerHTML=`<span class="k">${x.k}</span><span class="v">${dimsTxt(uno,x)}</span>`;b.onclick=()=>{sel.forEach(p=>{p.s=k;clampPz(p)});syncFromPiezas();save();espUpdate();renderSel()};sz.appendChild(b)})}
+    const fs=$('#selFins');FINISHES.forEach((f,i)=>{if(f.oculto)return;const b=document.createElement('button');b.className='sw';b.setAttribute('aria-pressed',fUno===i);
+      b.innerHTML=`<img alt="" src="${f.photo?TBASE()+'sw-'+f.photo+'.jpg':(f.sw||(f.sw=swatchURL(f.id)))}"><span>${f.name.replace('Vitrificado ','Vitrif. ')}</span>`;b.title=f.name;
+      b.onclick=()=>{sel.forEach(p=>p.f=i);syncFromPiezas();save();espUpdate();renderSel()};fs.appendChild(b)});
+    if(fUno!=null){const g=FINISHES[fUno].grp,t=g&&GRP_DESC[g];if(t){$('#selFinDesc').innerHTML=`<b>${g}:</b> ${t}`;$('#selFinDesc').hidden=false}}
+    $('#selGirar').onclick=()=>{sel.forEach(p=>p.r=((p.r||0)+Math.PI/4)%(Math.PI*2));save();espPos();espARPrep()};
+    $('#selDup').onclick=()=>{const nuevos=sel.map(p=>{const c={...p,id:newId()};placeFree(c,[p.x+radio(p)*2.2,p.z]);state.piezas.push(c);return c.id});state.sel=new Set(nuevos);syncFromPiezas();save();counts();espUpdate();renderSel()};
+    $('#selQuitar').onclick=()=>{state.piezas=state.piezas.filter(p=>!state.sel.has(p.id));state.sel.clear();syncFromPiezas();save();counts();espUpdate();renderSel()};
+    $('#selListo').onclick=()=>{state.sel.clear();espPos();renderSel()}}
+  const st=$('#selTodas');if(st)st.onclick=()=>{state.sel=new Set(state.piezas.map(p=>p.id));espPos();renderSel()};
+  const sf=$('#selFaltan');if(sf)sf.onclick=()=>{state.sel=new Set(faltan.map(p=>p.id));espPos();renderSel()};
+  const mu=$('#selMulti');if(mu)mu.onclick=()=>{state.multi=!state.multi;renderSel()};
+  $('#prjAR').disabled=!n}
+// Vista 3D / planta y medidas del espacio
+document.querySelectorAll('[data-vista]').forEach(b=>b.onclick=()=>{state.vista=b.dataset.vista;document.querySelectorAll('[data-vista]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  if(ESP.ctl){ESP.ctl.enabled=state.vista!=='planta';espVista(state.vista,true)}});
+function espMedidas(){const w=clamp(+$('#espW').value||3,1,15),d=clamp(+$('#espD').value||2.5,1,15);if(w===state.esp.w&&d===state.esp.d)return;state.esp={w,d};
+  state.piezas.forEach(clampPz);save();espPiso();espPos();espInfo();espARPrep()}
+$('#espW').onchange=espMedidas;$('#espD').onchange=espMedidas;
+function renderPrj(){espInit();state.vista='frontal';document.querySelectorAll('[data-vista]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.vista==='frontal'));ESP.ctl.enabled=true;$('#espW').value=state.esp.w;$('#espD').value=state.esp.d;if(state.example&&!state.piezas.length)syncToPiezas();
+  renderTray();espPiso();espSize();espUpdate();renderSel();espLoop()}
+// Para la cámara: el conjunto tal como quedó acomodado (se prepara solo, para que el botón responda al instante).
+function espARPrep(){clearTimeout(ESP.arT);ESP.arT=setTimeout(espARBuild,700)}
+async function espARBuild(){const ps=state.piezas;if(!ps.length)return null;const key=JSON.stringify(ps.map(p=>[keyOf(p),p.x.toFixed(3),p.z.toFixed(3),(p.r||0).toFixed(2)]));
+  if(key===ESP.arKey&&ESP.arURL)return ESP.arURL;
+  const root=new THREE.Group();root.name='tu-espacio';let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;ps.forEach(p=>{const r=radio(p);x0=Math.min(x0,p.x-r);x1=Math.max(x1,p.x+r);z0=Math.min(z0,p.z-r);z1=Math.max(z1,p.z+r)});
+  const cx=(x0+x1)/2,cz=(z0+z1)/2;for(const p of ps){const g=await pieceGroup(p);g.position.set(p.x-cx,0,p.z-cz);g.rotation.y=p.r||0;root.add(g)}
+  const url=await toGLB(root);if(ESP.arURL)URL.revokeObjectURL(ESP.arURL);ESP.arURL=url;ESP.arKey=key;$('#mvPrj').src=url;return url}
+$('#prjAR').onclick=async()=>{const ps=state.piezas;if(!ps.length){toast('Agrega al menos una pieza');return}
+  const faltan=ps.filter(p=>sinAcabado(p.f));if(faltan.length){state.sel=new Set(faltan.map(p=>p.id));espPos();renderSel();$('#espSel').scrollIntoView({behavior:'smooth',block:'center'});
+    toast(`Elige el acabado de ${faltan.length===1?'la pieza marcada':'las '+faltan.length+' piezas marcadas'}`);return}
+  const mv=$('#mvPrj');if(!ESP.arURL||mv.src!==ESP.arURL||!mv.loaded){$('#espBusy').hidden=false;await espARBuild();await new Promise(r=>{if(mv.loaded)return r();mv.addEventListener('load',r,{once:true});setTimeout(r,6000)});$('#espBusy').hidden=true}
+  activate(mv,$('#prjArInfo'))};
+$('#mvPrj').addEventListener('load',()=>arBlock($('#prjArInfo'),$('#mvPrj')));
+// Vista de planta para el PDF de la cotización
+async function espPlanoPNG(){if(!state.piezas.length)return null;espInit();await espUpdate();const sel=[...state.sel];state.sel.clear();espPos();
+  const r=ESP.r,prev=r.getSize(new THREE.Vector2()),W=state.esp.w+.7,D=state.esp.d+.7,w=1400,h=Math.round(w*D/W);
+  ESP.dl.castShadow=false;r.shadowMap.needsUpdate=true;r.setSize(w,h,false);const c=ESP.camP,bk=[c.left,c.right,c.top,c.bottom];c.left=-W/2;c.right=W/2;c.top=D/2;c.bottom=-D/2;c.updateProjectionMatrix();
+  r.render(ESP.scene,c);const url=r.domElement.toDataURL('image/jpeg',.85);[c.left,c.right,c.top,c.bottom]=bk;c.updateProjectionMatrix();r.setSize(prev.x,prev.y,false);ESP.dl.castShadow=true;r.shadowMap.needsUpdate=true;
+  state.sel=new Set(sel);espPos();return {url,w,h}}
+
+/* Cotización */
+function shareCode(){return state.items.map((it,i)=>[it.m,it.s,it.f,it.p,state.qty[i]||1].join('.')).join('-')}
+function shareLink(){const base=location.href.split('#')[0].split('?')[0];return state.items.length?`${base}?p=${shareCode()}#proyecto`:base}
+function quoteData(){const t=CLIENT[$('#qType').value];const lines=state.items.map((it,i)=>({it,q:state.qty[i]||1,u:unit(it)}));
+  const sub=lines.reduce((a,l)=>a+l.u*l.q,0),desc=sub*t.d,base=sub-desc,iva=base*IVA;return {t,lines,sub,desc,base,iva,total:base+iva}}
+// Datos del cliente: se recuerdan en este navegador para no volver a escribirlos.
+const CKEY='guablid-cliente-v1',QF={cli:'#qCli',pro:'#qName',id:'#qId',mail:'#qMail',tel:'#qTel',dir:'#qDir'};
+try{const d=JSON.parse(localStorage.getItem(CKEY)||'{}');for(const k in QF)if(d[k])$(QF[k]).value=d[k]}catch(e){}
+const clientData=()=>{const d={};for(const k in QF)d[k]=$(QF[k]).value.trim();return d};
+function checkClient(){const d=clientData(),e={};
+  if(d.cli.length<3)e.cli='Escribe el nombre del cliente.';
+  const id=d.id.replace(/\D/g,'');if(!/^(\d{10}|\d{13})$/.test(id))e.id='La cédula tiene 10 dígitos y el RUC 13.';
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.mail))e.mail='Revisa el correo.';
+  if(d.tel.replace(/\D/g,'').length<7)e.tel='Revisa el número de teléfono.';
+  if(d.dir.length<5)e.dir='Escribe la dirección.';
+  document.querySelectorAll('#qForm label.f[data-k]').forEach(l=>{const m=e[l.dataset.k]||'';l.classList.toggle('bad',!!m);l.querySelector('.q-err').textContent=m});
+  const first=Object.keys(QF).find(k=>e[k]);if(first)$(QF[first]).focus();return first?null:d}
+Object.values(QF).forEach(sel=>$(sel).addEventListener('input',e=>{try{localStorage.setItem(CKEY,JSON.stringify(clientData()))}catch(_){}
+  const l=e.target.closest('label');if(l.classList.contains('bad')){l.classList.remove('bad');l.querySelector('.q-err').textContent=''}lastPdf=null}));
+$('#qId').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'')});
+const finLabel=f=>FINISHES[f].oculto?'Por definir':FINISHES[f].name;
+const availTxt=st=>st==='ok'?'Disponible en stock':st==='pedido'?'Bajo pedido · '+PLAZO:'Disponibilidad por confirmar';
+async function itemImg(it,size){const key=(size>200?'pdf':'i')+JSON.stringify(it);if(!thumbs[key])thumbs[key]=thumb(await pieceGroup(it),size,size);return thumbs[key]}
+// Imagen para el PDF: JPEG liviano sobre el fondo de la ficha (un PNG con transparencia pesa megas dentro del PDF).
+const pdfImgs={};
+function pdfImg(it){const key=JSON.stringify(it);return pdfImgs[key]||(pdfImgs[key]=(async()=>{const png=thumb(await pieceGroup(it),400,400);
+  const im=new Image();await new Promise((r,j)=>{im.onload=r;im.onerror=j;im.src=png});
+  const c=document.createElement('canvas');c.width=c.height=400;const g=c.getContext('2d');g.fillStyle='#F3EFE8';g.fillRect(0,0,400,400);g.drawImage(im,0,0,400,400);
+  return c.toDataURL('image/jpeg',.82)})().catch(e=>{delete pdfImgs[key];throw e}))}
+// Se preparan en segundo plano al abrir el carrito, para que enviar la cotización sea inmediato.
+function warmPdf(){if(!state.items.length)return;loadJsPDF().catch(()=>{});logoPNG().catch(()=>{});
+  (async()=>{for(const it of state.items){try{await pdfImg(it)}catch(e){}}})()}
+function renderQuote(){const T=$('#qTable');const q=quoteData();$('#qPdf').disabled=$('#qWa').disabled=!state.items.length;lastPdf=null;
+  if(!state.items.length){T.innerHTML='<tbody><tr><td>No hay piezas en el pedido. <a href="#catalogo">Ir al catálogo</a></td></tr></tbody>';}
+  else{T.innerHTML=`<thead><tr><th></th><th>Pieza</th><th>Cant.</th>${SIN_PRECIOS?'':'<th class="n">Total</th>'}</tr></thead><tbody>${q.lines.map((l,i)=>`<tr><td class="ph"><img alt="" data-i="${i}"></td><td>${itemLine(l.it)}${SIN_PRECIOS?'':`<br><span class="mono hint">${money2(l.u)} c/u</span>`}${sinAcabado(l.it.f)?`<span class="q-falta">Falta elegir el acabado <button class="btn small" data-f="${i}">Elegir acabado</button></span>`:stockTag(stockOf(l.it.m,l.it.s,l.it.f),'blk')}</td><td><span class="qty"><button data-d="${i}" aria-label="Menos">−</button><span>${l.q}</span><button data-u="${i}" aria-label="Más">+</button></span></td>${SIN_PRECIOS?'':`<td class="n">${money2(l.u*l.q)}</td>`}</tr>`).join('')}</tbody>
+  ${SIN_PRECIOS?'':`<tfoot><tr><td></td><td colspan="2">Subtotal</td><td class="n">${money2(q.sub)}</td></tr>${q.desc?`<tr><td></td><td colspan="2">Descuento ${q.t.n} (${Math.round(q.t.d*100)} %)</td><td class="n">−${money2(q.desc)}</td></tr>`:''}<tr><td></td><td colspan="2">IVA 15 %</td><td class="n">${money2(q.iva)}</td></tr><tr class="tot"><td></td><td colspan="2">Total</td><td class="n">${money2(q.total)}</td></tr></tfoot>`}`;
+  T.querySelectorAll('img[data-i]').forEach(async im=>{try{im.src=await itemImg(state.items[+im.dataset.i],200)}catch(e){}});
+  T.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{const i=+b.dataset.f;state.draft={...state.items[i]};state.edit=i;location.hash='configurar'});
+  T.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const i=+b.dataset.d;state.qty[i]=Math.max(1,(state.qty[i]||1)-1);save();counts();renderQuote()});
+  T.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{const i=+b.dataset.u;state.qty[i]=(state.qty[i]||1)+1;save();counts();renderQuote()})}
+  $('#qNote').textContent='La cotización incluye tus datos, cada pieza con su acabado y su disponibilidad. Al enviarla por WhatsApp, FORA recibe el PDF y te confirma precios y tiempos de entrega.'}
+$('#qTypeWrap').hidden=SIN_PRECIOS;$('#qType').onchange=renderQuote;
+async function copy(txt,ok){try{await navigator.clipboard.writeText(txt);toast(ok)}catch(e){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast(ok)}catch(_){toast('No se pudo copiar. Selecciona el texto manualmente.')}ta.remove()}}
+
+/* Cotización en PDF */
+let lastPdf=null,jsPDFp=null;
+const loadJsPDF=()=>jsPDFp||(jsPDFp=new Promise((res,rej)=>{if(window.jspdf)return res(window.jspdf.jsPDF);const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+  s.onload=()=>res(window.jspdf.jsPDF);s.onerror=()=>{jsPDFp=null;rej(new Error('No se pudo cargar el generador de PDF. Revisa tu conexión.'))};document.head.appendChild(s)}));
+let logoP=null;
+function logoPNG(){return logoP||(logoP=(async()=>{const ink='#262320';
+  let svg=await (await fetch('../logo-forva.svg')).text();svg=svg.replaceAll('#F4EFE4',ink);
+  const im=new Image();await new Promise((r,j)=>{im.onload=r;im.onerror=j;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});
+  const c=document.createElement('canvas');c.width=788;c.height=171;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,788,171);g.drawImage(im,0,0,788,171);return c.toDataURL('image/jpeg',.92)})())}
+const fechaLarga=d=>d.toLocaleDateString('es-EC',{day:'numeric',month:'long',year:'numeric'});
+// Numeración consecutiva: la lleva la hoja "Cotizaciones GUABLID" (Google Apps Script).
+const COT_URL='https://script.google.com/macros/s/AKfycbyMsN55hgQh2QDEjBBch80o7GEkEa_q7cLVs-LtVa21iLxEPvvmxA8gqPK5pBVtoXoPUg/exec';
+async function quoteNumber(d){const q=quoteData();
+  const piezas=q.lines.map(l=>`${pieceName(l.it.m,l.it.s)} · ${dimsTxt(MODELS[l.it.m],MODELS[l.it.m].sizes[l.it.s])} · ${finLabel(l.it.f)} · ${l.q} u · ${availTxt(stockOf(l.it.m,l.it.s,l.it.f))}`).join('\n');
+  const body={...d,tipo:SIN_PRECIOS?'':q.t.n,piezas,cant:q.lines.reduce((a,l)=>a+l.q,0),total:SIN_PRECIOS?'':money2(q.total),enlace:inFrame?'':shareLink()};
+  try{const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),12000);
+    const r=await fetch(COT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body),signal:ctl.signal});clearTimeout(t);
+    const j=await r.json();if(j.ok&&/^GUA-\d{6}$/.test(j.num))return j.num}catch(e){}
+  // Sin conexión con la hoja: número provisional, para que el cliente igual reciba su PDF.
+  const now=new Date(),pad=n=>String(n).padStart(2,'0');return `GUA-P${String(now.getFullYear()).slice(2)}${pad(now.getMonth()+1)}${pad(now.getDate())}-${Math.random().toString(36).slice(2,6).toUpperCase()}`}
+async function buildPdf(d){const numP=quoteNumber(d);// el número se pide mientras se arma el PDF
+  const jsPDF=await loadJsPDF(),q=quoteData(),logo=await logoPNG();
+  const imgs=[];for(const l of q.lines)imgs.push(await pdfImg(l.it).catch(()=>null));
+  const doc=new jsPDF({unit:'mm',format:'a4'}),W=210,H=297,M=18,R=W-M;
+  const C={ink:[38,35,32],soft:[95,88,80],faint:[146,138,128],line:[221,214,203],acc:[156,79,46],bg:[243,239,232]};
+  const col=c=>doc.setTextColor(...C[c]),font=(st,sz)=>{doc.setFont('helvetica',st);doc.setFontSize(sz)};
+  const label=(t,x,y,o={})=>{font('normal',6.8);col(o.c||'faint');t=t.toUpperCase();if(o.align==='right')x-=doc.getTextWidth(t)+.55*t.length;doc.text(t,x,y,{charSpace:.55})};
+  const rule=(y,c='line',w=.2)=>{doc.setDrawColor(...C[c]);doc.setLineWidth(w);doc.line(M,y,R,y)};
+  const now=new Date(),num=await numP;
+  // Encabezado
+  doc.addImage(logo,'JPEG',M,M,26,26*151/394);
+  label('Cotización',R,M+3,{align:'right',c:'acc'});font('normal',12);col('ink');doc.text(num,R,M+9.5,{align:'right'});
+  font('normal',8.5);col('soft');doc.text(fechaLarga(now),R,M+14.5,{align:'right'});
+  rule(44,'ink',.35);
+  // Cliente
+  let y=53;const cx=[M,M+90],rows=[[['Cliente',d.cli],['Proyecto',d.pro||'—']],[['Cédula o RUC',d.id],['Correo',d.mail]],[['Teléfono',d.tel],['Dirección',d.dir]]];
+  if(!SIN_PRECIOS)rows.push([['Tipo de cliente',q.t.n],['','']]);
+  for(const r of rows){let h=0;r.forEach(([k,v],j)=>{if(!k)return;label(k,cx[j],y);font('normal',10);col('ink');const t=doc.splitTextToSize(v,82);doc.text(t,cx[j],y+5);h=Math.max(h,t.length)});y+=7+h*4.6}
+  y+=3;
+  // Piezas
+  const xQ=SIN_PRECIOS?R:128,xU=158,rowH=36,img=30,tx=M+img+8;
+  const head=()=>{label('Pieza',tx,y);label('Cant.',xQ,y,{align:'right'});if(!SIN_PRECIOS){label('Precio unit.',xU,y,{align:'right'});label('Total',R,y,{align:'right'})}y+=3;rule(y);y+=4};
+  const newPage=(conTabla=true)=>{doc.addPage();y=M+4;doc.addImage(logo,'JPEG',M,M-4,16,16*151/394);font('normal',8);col('faint');doc.text(num,R,M,{align:'right'});y=M+12;if(conTabla)head()};
+  head();
+  q.lines.forEach((l,i)=>{if(y+rowH>H-30)newPage();const it=l.it,m=MODELS[it.m],s=m.sizes[it.s];
+    doc.setFillColor(...C.bg);doc.rect(M,y,img,img,'F');if(imgs[i])try{doc.addImage(imgs[i],'JPEG',M,y,img,img)}catch(e){}
+    font('normal',12.5);col('ink');doc.text(pieceName(it.m,it.s),tx,y+6);
+    font('normal',9);col('soft');doc.text(dimsTxt(m,s),tx,y+11.5);
+    label('Acabado',tx,y+18);font('normal',9.5);col('ink');doc.text(finLabel(it.f),tx+21,y+18);
+    const st=stockOf(it.m,it.s,it.f);label('Entrega',tx,y+23.5);font('normal',9.5);col(st==='ok'?'ink':'acc');doc.text(availTxt(st),tx+21,y+23.5);
+    font('normal',11);col('ink');doc.text(String(l.q),xQ,y+6,{align:'right'});
+    if(!SIN_PRECIOS){font('normal',10);col('soft');doc.text(money2(l.u),xU,y+6,{align:'right'});col('ink');doc.text(money2(l.u*l.q),R,y+6,{align:'right'})}
+    y+=img+3;rule(y);y+=4});
+  // Acomodo propuesto (vista de planta de "Tu espacio")
+  if(state.piezas.length>1){try{const pl=await espPlanoPNG();if(pl){const iw=R-M,ih=Math.min(110,iw*pl.h/pl.w),iw2=ih*pl.w/pl.h;
+    if(y+ih+16>H-30)newPage(false);y+=4;label(`Acomodo propuesto · espacio de ${String(state.esp.w).replace('.',',')} × ${String(state.esp.d).replace('.',',')} m`,M,y);y+=4;
+    doc.addImage(pl.url,'JPEG',M+(iw-iw2)/2,y,iw2,ih);y+=ih+6}}catch(e){}}
+  // Totales
+  if(y>H-75)newPage();
+  y+=2;const tl=(k,v,big)=>{font('normal',big?11.5:9.5);col(big?'ink':'soft');doc.text(k,xU-28,y,{align:'left'});doc.text(v,R,y,{align:'right'});y+=big?7:5.5};
+  const nPiezas=q.lines.reduce((a,l)=>a+l.q,0);
+  if(SIN_PRECIOS){font('normal',9.5);col('soft');doc.text(`${nPiezas} pieza${nPiezas>1?'s':''} en total`,R,y,{align:'right'});y+=5.5;font('normal',9.5);col('acc');doc.text('Precios por confirmar',R,y,{align:'right'});y+=8}
+  else{tl('Subtotal',money2(q.sub));if(q.desc)tl(`Descuento ${Math.round(q.t.d*100)} %`,'-'+money2(q.desc));tl('IVA 15 %',money2(q.iva));rule(y-3.2);y+=1.5;tl('Total',money2(q.total),true)}
+  // Notas
+  y+=4;const note=(k,t)=>{label(k,M,y,{c:'acc'});font('normal',9);col('soft');const L=doc.splitTextToSize(t,R-M);doc.text(L,M,y+5,{lineHeightFactor:1.45});y+=7+L.length*4.6};
+  note('Piezas hechas a mano','Cada pieza se hace a mano y bajo pedido en Guachapala, Azuay. El tono, la textura y el dibujo de cada acabado varían de una pieza a otra y son parte de su carácter: no hay dos iguales.');
+  note('Disponibilidad y entrega','Piezas disponibles a partir de mediados de enero. FORA confirmará precios, tiempos de entrega y condiciones del pedido al responder esta solicitud.');
+  // Pie de página
+  const n=doc.getNumberOfPages();for(let p=1;p<=n;p++){doc.setPage(p);rule(H-16);font('normal',7.5);col('faint');doc.text('forapaisaje.com  ·  hola@forapaisaje.com  ·  @fora_paisajismo',M,H-11);doc.text(`${p} / ${n}`,R,H-11,{align:'right'})}
+  const name=`Cotizacion-GUABLID-${num}.pdf`;return {blob:doc.output('blob'),name,num}}
+function faltaAcabado(){const n=state.items.filter(it=>sinAcabado(it.f)).length;if(!n)return false;
+  $('#qTable').scrollIntoView({behavior:'smooth',block:'center'});toast(`Falta elegir el acabado de ${n} pieza${n>1?'s':''}`);return true}
+async function makePdf(){if(!state.items.length){toast('Agrega al menos una pieza');return null}if(faltaAcabado())return null;
+  const d=checkClient();if(!d){$('#qForm').scrollIntoView({behavior:'smooth',block:'start'});toast('Completa tus datos para generar la cotización');return null}
+  if(lastPdf)return lastPdf;const b=$('#qPdf');b.disabled=true;const t0=b.textContent;b.textContent='Generando PDF…';
+  try{lastPdf=await buildPdf(d);return lastPdf}catch(e){toast(e.message||'No se pudo generar el PDF');return null}finally{b.disabled=false;b.textContent=t0}}
+$('#qPdf').onclick=async()=>{const p=await makePdf();if(!p)return;const u=URL.createObjectURL(p.blob),a=document.createElement('a');a.href=u;a.download=p.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);toast('Cotización '+p.num+' descargada')};
+try{if(navigator.canShare&&navigator.canShare({files:[new File(['x'],'x.pdf',{type:'application/pdf'})]}))$('#qShare').hidden=false}catch(e){}
+// Enviar a GUABLID: el PDF se guarda en el Drive de GUABLID y el mensaje de WhatsApp lleva el número y el enlace.
+const WA_NUM='593962702093';
+const blobB64=b=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(b)});
+async function uploadPdf(p){if(p.url||!/^GUA-\d{6}$/.test(p.num))return p.url||'';
+  try{const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),15000);
+    const r=await fetch(COT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({accion:'pdf',num:p.num,b64:await blobB64(p.blob)}),signal:ctl.signal});clearTimeout(t);
+    const j=await r.json();if(j.ok&&j.url)p.url=j.url}catch(e){}return p.url||''}
+function waText(p,d,url){const q=quoteData(),n=q.lines.reduce((a,l)=>a+l.q,0);
+  let s=`Hola GUABLID, les envío mi solicitud de cotización ${p.num}.\n\nCliente: ${d.cli}${d.pro?`\nProyecto: ${d.pro}`:''}\nPiezas (${n}):\n`;
+  q.lines.forEach(l=>{s+=`• ${pieceName(l.it.m,l.it.s)} · ${finLabel(l.it.f)} · ${l.q} u\n`});
+  if(url)s+=`\nCotización en PDF: ${url}`;else s+=`\nTengo la cotización en PDF y se la envío por aquí.`;
+  return s}
+$('#qWa').onclick=async()=>{if(!state.items.length){toast('Agrega al menos una pieza');return}if(faltaAcabado())return;
+  if(!checkClient()){$('#qForm').scrollIntoView({behavior:'smooth',block:'start'});toast('Completa tus datos para enviar la cotización');return}
+  // La ventana se abre en el mismo toque para que el navegador no la bloquee.
+  let w=null;try{w=window.open('','_blank');if(w)w.document.write('<p style="font:16px sans-serif;padding:24px">Preparando tu cotización…</p>')}catch(e){}
+  const b=$('#qWa'),t0=b.textContent;
+  const p=await makePdf();if(!p){if(w)w.close();return}
+  b.disabled=true;b.textContent='Enviando…';const url=await uploadPdf(p);b.disabled=false;b.textContent=t0;
+  const link=`https://wa.me/${WA_NUM}?text=${encodeURIComponent(waText(p,clientData(),url))}`;
+  if(w&&!w.closed)w.location.href=link;else location.href=link;
+  if(!url)$('#qPdf').click()};
+$('#qShare').onclick=async()=>{const p=await makePdf();if(!p)return;const file=new File([p.blob],p.name,{type:'application/pdf'});
+  try{await navigator.share({files:[file],title:'Cotización FORA '+p.num})}catch(e){if(e.name!=='AbortError')$('#qPdf').click()}};
+$('#qLink').onclick=()=>copy(shareLink(),'Enlace del proyecto copiado');
+
+/* Taller */
+let upImg=null;
+$('#tFinFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{upImg=im;$('#tFinAdd').disabled=false};im.src=r.result};r.readAsDataURL(f)};
+$('#tFinAdd').onclick=()=>{if(!upImg)return;const name=$('#tFinName').value.trim()||'Acabado '+(FINISHES.length+1);
+  const c=document.createElement('canvas');c.width=c.height=TS;const g=c.getContext('2d');const s=Math.min(upImg.width,upImg.height);
+  g.drawImage(upImg,(upImg.width-s)/2,(upImg.height-s)/2,s,s,0,0,TS,TS);
+  const id='foto-'+Date.now();FINISHES.push({id,name,mult:1,rough:.85,canvas:c});
+  const sw=document.createElement('div');sw.className='sw';sw.innerHTML=`<img alt="" src="${swatchURL(id)}"><span></span>`;sw.querySelector('span').textContent=name;$('#tFinList').appendChild(sw);
+  upImg=null;$('#tFinAdd').disabled=true;$('#tFinFile').value='';$('#tFinName').value='';toast(`Acabado "${name}" disponible en todos los modelos`)};
+$('#tGlb').onchange=e=>{const f=e.target.files[0];if(!f)return;const mv=$('#mvUp');$('#tGlbWrap').hidden=false;mv.src=URL.createObjectURL(f)};
+$('#mvUp').addEventListener('load',()=>{const mv=$('#mvUp');try{const d=mv.getDimensions();$('#tGlbDims').textContent=`${Math.round(d.x*100)} × ${Math.round(d.z*100)} × ${Math.round(d.y*100)} cm`}catch(e){}});
+
+/* ---------------- Inicio ---------------- */
+async function boot(){load();const invP=loadInventory();
+  await new Promise(r=>setTimeout(r,30));
+  await Promise.all(MODELS.flatMap((m,i)=>m.sizes.map(async(_,k)=>{thumbs['m'+i+'-'+k]=thumb(await pieceGroup({m:i,s:k,f:0,p:0}))})));
+  if(SIN_PLANTAS)0;else PLANTS.forEach((p,i)=>{if(p.id!=='none'&&!p.real){const g=plantGroup(p.id);thumbs['p'+i]=thumb(g,240,320,.15)}});
+  $('#boot').remove();renderCatalog();counts();
+  invP.then(()=>{if(!invReady)return;renderCatalog();const v=(location.hash||'#catalogo').slice(1);if(v==='configurar')renderCfg();if(v==='cotizacion')renderQuote()});
+  {const qp=new URLSearchParams(location.search).get('pieza'),i=qp?MODELS.findIndex(m=>m.id===qp):-1;   // enlace directo desde /piezas: ?pieza=granada
+   if(i>=0){state.draft={m:i,s:MODELS[i].sizes.length-1,f:state.draft.f,p:state.draft.p};state.edit=null;history.replaceState(null,'',location.pathname+'#configurar')}}
+  if(state.shared&&!location.hash)location.hash='proyecto';
+  window.addEventListener('hashchange',route);route()}
+boot().catch(e=>{$('#boot').textContent='No se pudieron preparar los modelos 3D: '+e.message;console.error(e)});
+</script>
+
+</body>
+</html>

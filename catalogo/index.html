@@ -866,7 +866,7 @@ function route(){let v=(location.hash||'#catalogo').slice(1);if(!VIEWS.includes(
 function counts(){const n=state.qty.reduce((a,b)=>a+b,0);const b=$('#navCount');b.hidden=!state.items.length;b.textContent=n;$('#topCount').textContent=state.items.length?`${n} pieza${n>1?'s':''} en tu espacio`:''}
 
 /* Catálogo */
-const thumbs={};
+const thumbs={},VACIO='data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
 function renderCatalog(){const f=$('#catFilters');f.innerHTML='';TYPES.forEach(([k,n])=>{const b=document.createElement('button');b.className='chip';b.textContent=n;b.setAttribute('aria-pressed',state.catType===k);b.onclick=()=>{state.catType=k;renderCatalog()};f.appendChild(b)});
   const g=$('#catGrid');g.innerHTML='';const grid=document.createElement('div');grid.className='grid';g.appendChild(grid);
   MODELS.forEach((m,i)=>{if(state.catType!=='todas'&&!m.tags.includes(state.catType))return;
@@ -874,7 +874,7 @@ function renderCatalog(){const f=$('#catFilters');f.innerHTML='';TYPES.forEach((
     fs.forEach(f=>{const l=sizesOf(i,f),k=repSize(i,f),c=document.createElement('button');c.className='card';
       const medidas=l.length>1?'Medidas '+l.map(o=>o.s.k).join(' · '):dimsTxt(m,l[0].s);
       const setTxt=n>1?(fs.length>1?`Set ${m.name} · ${n} piezas distintas`:`Set de ${n} medidas`):'';
-      c.innerHTML=`<div class="ph"><img alt="" src="${thumbs['m'+i+'-'+k]}"></div><div class="meta"><span class="nm">${formaName(i,f)}</span><span class="ms">${medidas}</span>${setTxt?`<span class="set">${setTxt}</span>`:''}${SIN_PRECIOS?'':`<span class="pr">${l.length>1?'desde ':''}${money(Math.min(...l.map(o=>o.s.p)))}</span>`}${(()=>{const sts=l.map(o=>stockOf(i,o.k)).filter(Boolean);return sts.length?stockTag(sts.includes('ok')?'ok':'pedido','card'):''})()}</div>`;
+      c.innerHTML=`<div class="ph"><img alt="" src="${thumbs['m'+i+'-'+k]||VACIO}"></div><div class="meta"><span class="nm">${formaName(i,f)}</span><span class="ms">${medidas}</span>${setTxt?`<span class="set">${setTxt}</span>`:''}${SIN_PRECIOS?'':`<span class="pr">${l.length>1?'desde ':''}${money(Math.min(...l.map(o=>o.s.p)))}</span>`}${(()=>{const sts=l.map(o=>stockOf(i,o.k)).filter(Boolean);return sts.length?stockTag(sts.includes('ok')?'ok':'pedido','card'):''})()}</div>`;
       c.onclick=()=>{state.draft={m:i,s:k,f:state.draft.f,p:state.draft.p};state.edit=null;location.hash='configurar'};grid.appendChild(c)})})}
 
 /* Configurador */
@@ -1247,9 +1247,19 @@ $('#mvUp').addEventListener('load',()=>{const mv=$('#mvUp');try{const d=mv.getDi
 /* ---------------- Inicio ---------------- */
 async function boot(){load();const invP=loadInventory();
   await new Promise(r=>setTimeout(r,30));
-  await Promise.all(MODELS.flatMap((m,i)=>m.sizes.map(async(_,k)=>{thumbs['m'+i+'-'+k]=thumb(await pieceGroup({m:i,s:k,f:0,p:0}))})));
-  if(SIN_PLANTAS)0;else PLANTS.forEach((p,i)=>{if(p.id!=='none'&&!p.real){const g=plantGroup(p.id);thumbs['p'+i]=thumb(g,240,320,.15)}});
   $('#boot').remove();renderCatalog();counts();
+  // Las miniaturas se arman una por una, ya con el catálogo a la vista: antes
+  // el sitio esperaba a las veintitrés antes de mostrar nada.
+  (async()=>{
+    for(let i=0;i<MODELS.length;i++){
+      for(let k=0;k<MODELS[i].sizes.length;k++){
+        thumbs['m'+i+'-'+k]=thumb(await pieceGroup({m:i,s:k,f:0,p:0}));
+        await new Promise(r=>requestAnimationFrame(r));
+      }
+      if((location.hash||'#catalogo').slice(1)==='catalogo')renderCatalog();
+    }
+    if(!SIN_PLANTAS)PLANTS.forEach((p,i)=>{if(p.id!=='none'&&!p.real){const g=plantGroup(p.id);thumbs['p'+i]=thumb(g,240,320,.15)}});
+  })();
   invP.then(()=>{if(!invReady)return;renderCatalog();const v=(location.hash||'#catalogo').slice(1);if(v==='configurar')renderCfg();if(v==='cotizacion')renderQuote()});
   {const qp=new URLSearchParams(location.search).get('pieza'),i=qp?MODELS.findIndex(m=>m.id===qp):-1;   // enlace directo desde /piezas: ?pieza=granada
    if(i>=0){state.draft={m:i,s:MODELS[i].sizes.length-1,f:state.draft.f,p:state.draft.p};state.edit=null;history.replaceState(null,'',location.pathname+'#configurar')}}

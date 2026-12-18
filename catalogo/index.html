@@ -880,8 +880,8 @@ function renderCatalog(){const f=$('#catFilters');f.innerHTML='';TYPES.forEach((
 /* Configurador */
 let cfgTimer,cfgURL;
 function arBlock(el,mv){el.innerHTML='';if(mv.canActivateAR)return;
-  const link=shareLink();const wrap=document.createElement('div');wrap.className='arinfo';
-  wrap.innerHTML=`<div class="qr" aria-hidden="true"></div><div style="display:flex;flex-direction:column;gap:6px;min-width:0"><b>Para verla en tu espacio, abre esta página en el celular</b><span class="hint">${inFrame?'Dentro de Claude la cámara está bloqueada. La realidad aumentada funciona cuando la página se publica en un sitio propio y se abre en Chrome (Android) o Safari (iPhone).':'Escanea el código con la cámara del celular. Funciona en Chrome para Android y Safari para iPhone.'}</span></div>`;
+  const link=location.href.split('#')[0].split('?')[0];const wrap=document.createElement('div');wrap.className='arinfo';
+  wrap.innerHTML=`<div class="qr" aria-hidden="true"></div><div style="display:flex;flex-direction:column;gap:6px;min-width:0"><b>Para verla en tu espacio, abre el catálogo en el celular</b><span class="hint">${inFrame?'Dentro de Claude la cámara está bloqueada. La realidad aumentada funciona cuando la página se publica en un sitio propio y se abre en Chrome (Android) o Safari (iPhone).':'Escanea el código con la cámara del celular. Funciona en Chrome para Android y Safari para iPhone.'}</span></div>`;
   el.appendChild(wrap);try{new QRCode(wrap.querySelector('.qr'),{text:link,width:240,height:240,colorDark:'#1B211F',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.L})}catch(e){wrap.querySelector('.qr').remove()}}
 function renderCfg(full){const d=state.draft,m=MODELS[d.m],s=m.sizes[d.s];
   $('#cfgName').textContent=pieceName(d.m,d.s);$('#cfgDesc').textContent=m.desc;$('#cfgDims').textContent=dimsTxt(m,s);
@@ -908,6 +908,9 @@ $('#cfgSet').onclick=()=>{const d=state.draft,m=MODELS[d.m];if(sinAcabado(d.f)){
   m.sizes.forEach((_,k)=>{state.items.push({m:d.m,s:k,f:d.f,p:0});state.qty.push(1)});save();counts();toast(`Set ${m.name} agregado al conjunto`);location.hash='proyecto'};
 // Carrito desde la cámara: en iPhone, Quick Look muestra un botón con nombre y precio (los datos viajan en el enlace del modelo);
 // en Android, el botón flotante de la cámara. Ambos agregan la pieza sin salir de la cámara.
+function qlHashSet(){const e=encodeURIComponent,n=state.piezas.length;
+  return '#callToAction='+e('Agregar otra pieza')+'&checkoutTitle='+e('Tu conjunto')
+    +'&checkoutSubtitle='+e(n+(n===1?' pieza':' piezas'));}
 function qlHash(d){const e=encodeURIComponent,F=FINISHES[d.f],P=PLANTS[d.p];
   return '#callToAction='+e('Agregar al carrito')+'&checkoutTitle='+e(pieceName(d.m,d.s))+'&checkoutSubtitle='+e(F.name+(d.p&&!SIN_PLANTAS?' · '+P.name:'')+(stockOf(d.m,d.s,d.f)?' · '+stockTxt(stockOf(d.m,d.s,d.f)):''))+(SIN_PRECIOS?'':'&price='+e(money(unit(d))))}
 function addFromAR(){const it={...state.draft};if(sinAcabado(it.f)){$('#arCartTxt').textContent='Primero elige un acabado';toast('Elige un acabado antes de agregar la pieza');return}if(state.example){state.items=[];state.qty=[];state.example=false}
@@ -917,7 +920,11 @@ $('#arCart').addEventListener('click',e=>{e.stopPropagation();addFromAR()});
 $('#arCart').addEventListener('pointerdown',e=>e.stopPropagation());
 $('#arCart').addEventListener('beforexrselect',e=>e.preventDefault());
 $('#mvCfg').addEventListener('quick-look-button-tapped',addFromAR);
-$('#cfgAR').onclick=()=>activate($('#mvCfg'),$('#cfgArInfo'));
+$('#cfgAR').onclick=async()=>{if(sinAcabado(state.draft.f)){pedirAcabado();return}
+  $('#cfgAdd').click();                                   // la suma al conjunto y lleva a Tu espacio
+  await new Promise(r=>setTimeout(r,260));
+  if($('#prjAR'))$('#prjAR').click();                     // y abre la cámara con el conjunto entero
+  else activate($('#mvCfg'),$('#cfgArInfo'))};
 $('#mvCfg').addEventListener('load',()=>arBlock($('#cfgArInfo'),$('#mvCfg')));
 
 async function activate(mv,info){if(mv.canActivateAR){try{await mv.activateAR()}catch(e){arBlock(info,mv)}}else{arBlock(info,mv);info.scrollIntoView({behavior:'smooth',block:'nearest'})}}
@@ -1070,13 +1077,15 @@ async function espARBuild(){const ps=state.piezas;if(!ps.length)return null;cons
   if(key===ESP.arKey&&ESP.arURL)return ESP.arURL;
   const root=new THREE.Group();root.name='tu-espacio';let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;ps.forEach(p=>{const r=radio(p);x0=Math.min(x0,p.x-r);x1=Math.max(x1,p.x+r);z0=Math.min(z0,p.z-r);z1=Math.max(z1,p.z+r)});
   const cx=(x0+x1)/2,cz=(z0+z1)/2;for(const p of ps){const g=await pieceGroup(p);g.position.set(p.x-cx,0,p.z-cz);g.rotation.y=p.r||0;root.add(g)}
-  const url=await toGLB(root);if(ESP.arURL)URL.revokeObjectURL(ESP.arURL);ESP.arURL=url;ESP.arKey=key;$('#mvPrj').src=url;return url}
+  const url=await toGLB(root);if(ESP.arURL)URL.revokeObjectURL(ESP.arURL);ESP.arURL=url;ESP.arKey=key;$('#mvPrj').src=url+qlHashSet();return url}
 $('#prjAR').onclick=async()=>{const ps=state.piezas;if(!ps.length){toast('Agrega al menos una pieza');return}
   const faltan=ps.filter(p=>sinAcabado(p.f));if(faltan.length){state.sel=new Set(faltan.map(p=>p.id));espPos();renderSel();$('#espSel').scrollIntoView({behavior:'smooth',block:'center'});
     toast(`Elige el acabado de ${faltan.length===1?'la pieza marcada':'las '+faltan.length+' piezas marcadas'}`);return}
-  const mv=$('#mvPrj');if(!ESP.arURL||mv.src!==ESP.arURL||!mv.loaded){$('#espBusy').hidden=false;await espARBuild();await new Promise(r=>{if(mv.loaded)return r();mv.addEventListener('load',r,{once:true});setTimeout(r,6000)});$('#espBusy').hidden=true}
+  const mv=$('#mvPrj');if(!ESP.arURL||mv.src.split('#')[0]!==ESP.arURL||!mv.loaded){$('#espBusy').hidden=false;await espARBuild();await new Promise(r=>{if(mv.loaded)return r();mv.addEventListener('load',r,{once:true});setTimeout(r,6000)});$('#espBusy').hidden=true}
   activate(mv,$('#prjArInfo'))};
 $('#mvPrj').addEventListener('load',()=>arBlock($('#prjArInfo'),$('#mvPrj')));
+// Salir de la cámara por el botón de Apple = elegir otra pieza.
+$('#mvPrj').addEventListener('quick-look-button-tapped',()=>{location.hash='catalogo';toast('Elige la siguiente pieza y vuelve a la cámara')});
 // Vista de planta para el PDF de la cotización
 async function espPlanoPNG(){if(!state.piezas.length)return null;espInit();await espUpdate();const sel=[...state.sel];state.sel.clear();espPos();
   const r=ESP.r,prev=r.getSize(new THREE.Vector2()),W=state.esp.w+.7,D=state.esp.d+.7,w=1400,h=Math.round(w*D/W);

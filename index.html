@@ -71,6 +71,7 @@ body.abriendo .cabecera ~ *{opacity:0;animation:asomar .85s ease 3.75s forwards}
 <header class="cabecera" id="cabecera">
   <h1><span class="marca" id="marca"><span class="l l1">F</span><span class="l l2">O</span><span class="l l3">R</span><span class="vv" role="img" aria-label="V" style="color:var(--rojo)"><svg viewBox="0 0 84 100"><path d="M 3 2 L 30 95 L 54 95 L 81 2"/></svg></span><span class="l l5">A</span></span></h1>
   <p class="bajo">PIEZAS QUE HABITAN EL PAISAJE</p>
+  <p class="puertas bajo"><button type="button" class="puerta-txt" id="abrir-origen">Origen</button><span class="sep">·</span><a class="puerta-txt" href="catalogo/index.html">El catálogo</a></p>
 </header>
 
 <!-- ===== la galería: tres piezas girando ===== -->
@@ -78,7 +79,7 @@ body.abriendo .cabecera ~ *{opacity:0;animation:asomar .85s ease 3.75s forwards}
 .galeria{position:relative;padding:0 0 clamp(40px,6vh,72px)}
 .pista{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 2*var(--hueco))/3);gap:var(--hueco);
   --hueco:clamp(34px,6vw,104px);align-items:end;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
-  padding:0 max(24px,calc((100vw - 1180px)/2));scroll-padding-left:max(24px,calc((100vw - 1180px)/2))}
+  padding:0 max(24px,calc((100vw - 1180px)/2))}
 .pista::-webkit-scrollbar{display:none}
 .hueco{min-width:0}
 .pieza{min-width:0;scroll-snap-align:center;position:relative;display:flex;flex-direction:column;justify-content:flex-end}
@@ -112,54 +113,81 @@ body.abriendo .cabecera ~ *{opacity:0;animation:asomar .85s ease 3.75s forwards}
   </div>
 </section>
 
-<!-- ===== el origen ===== -->
+<!-- ===== el origen: se abre, no se encuentra bajando ===== -->
 <style>
-.origen{padding:clamp(64px,10vh,120px) 0 0;display:grid;grid-template-columns:1.05fr .95fr;
-  gap:clamp(28px,5vw,72px);align-items:center}
-.origen h2{font-weight:200;font-size:clamp(26px,3.2vw,40px);line-height:1.2}
-.origen h2 em{font-style:normal;color:var(--rojo)}
-.tiempos{margin-top:34px;display:grid;gap:26px;max-width:34em}
+.puertas{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:18px}
+.puerta-txt{background:none;border:0;padding:4px 2px;font:inherit;font-family:Mono,monospace;
+  font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--tenue);cursor:pointer;
+  border-bottom:1px solid transparent;transition:color .35s,border-color .35s}
+.puerta-txt:hover{color:var(--hueso);border-bottom-color:var(--rojo)}
+.puertas .sep{color:var(--linea)}
+.velo{position:fixed;inset:0;z-index:40;background:rgba(20,17,16,.86);backdrop-filter:blur(7px);
+  -webkit-backdrop-filter:blur(7px);opacity:0;pointer-events:none;transition:opacity .5s ease}
+.velo[data-abierto]{opacity:1;pointer-events:auto}
+.hoja{position:absolute;inset:0;overflow-y:auto;display:grid;place-items:center;padding:clamp(24px,6vh,80px) 0}
+.hoja .envoltura{width:100%}
+.relato{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(28px,5vw,76px);align-items:center;
+  transform:translateY(14px);transition:transform .6s cubic-bezier(.33,0,.08,1)}
+.velo[data-abierto] .relato{transform:none}
+.relato h2{font-weight:200;font-size:clamp(27px,3.4vw,44px);line-height:1.16;margin-top:14px}
+.relato h2 em{font-style:normal;color:var(--rojo)}
+.tiempos{margin-top:34px;display:grid;gap:25px;max-width:35em}
 .tiempo h3{font-family:Mono,monospace;font-size:10px;letter-spacing:.22em;text-transform:uppercase;
   color:var(--rojo);font-weight:400}
-.tiempo p{color:var(--suave);font-size:clamp(15px,1.3vw,17px);margin-top:9px}
+.tiempo p{color:var(--suave);font-size:clamp(14.5px,1.25vw,16.5px);line-height:1.72;margin-top:8px}
 .foto{position:relative;overflow:hidden;background:#2A241E}
-.foto img{width:100%;height:clamp(340px,54vh,540px);object-fit:cover;object-position:50% 55%}
+.foto img{width:100%;height:clamp(300px,52vh,520px);object-fit:cover;object-position:50% 55%}
 .pie-foto{position:absolute;left:0;bottom:0;background:var(--tinta);padding:7px 12px}
-@media(max-width:860px){.origen{grid-template-columns:1fr;gap:32px}.foto img{height:min(104vw,480px)}}
+.cerrar{position:fixed;top:clamp(16px,3vh,30px);right:clamp(16px,3vw,34px);z-index:41;background:none;
+  border:1px solid var(--linea);color:var(--suave);width:42px;height:42px;cursor:pointer;
+  font-size:19px;line-height:1;transition:color .3s,border-color .3s}
+.cerrar:hover{color:var(--hueso);border-color:var(--hueso)}
+@media(max-width:860px){.relato{grid-template-columns:1fr;gap:30px}.foto img{height:min(78vw,380px)}}
 </style>
-<div class="envoltura">
-  <section class="origen" id="origen" aria-labelledby="t-origen">
-    <div>
-      <p class="et">El origen</p>
-      <h2 id="t-origen">Empezamos haciendo <em>la maceta que nos faltaba</em>.</h2>
-      <div class="tiempos">
-        <div class="tiempo">
-          <h3>De dónde viene</h3>
-          <p>FORVA nació dentro de FORA. Diseñando jardines en Cuenca nos topábamos siempre con lo
-          mismo: la pieza grande no existía, o llegaba de afuera, cara y ajena al lugar donde iba a
-          vivir. Así que la hicimos nosotros, para nuestros propios proyectos, antes de que fuera
-          una marca.</p>
+<div class="velo" id="velo-origen" role="dialog" aria-modal="true" aria-labelledby="t-origen" hidden>
+  <button type="button" class="cerrar" id="cerrar-origen" aria-label="Cerrar">&times;</button>
+  <div class="hoja">
+    <div class="envoltura">
+      <section class="relato">
+        <div>
+          <p class="et">El origen</p>
+          <h2 id="t-origen">Un jardín también se diseña <em>en sus bordes</em>.</h2>
+          <div class="tiempos">
+            <div class="tiempo">
+              <h3>De dónde viene</h3>
+              <p>En FORA llevamos años diseñando el suelo, la sombra y el agua de un jardín. Pero al
+              llegar al objeto que contiene la planta nos topábamos siempre con lo mismo: piezas
+              pequeñas para plantas grandes, moldes repetidos de catálogo, materiales que no
+              envejecen al ritmo de lo que los rodea. Empezamos a moldear las nuestras para poder
+              terminar nuestros propios proyectos. FORVA nació de esa falta, no de una idea de marca.</p>
+            </div>
+            <div class="tiempo">
+              <h3>Dónde estamos</h3>
+              <p>El taller está en Guachapala, en el valle del Paute, dentro de los viveros donde
+              crecen las plantas que después van al jardín. Esa vecindad decide cómo trabajamos: la
+              pieza se diseña al lado de lo que va a sostener. Cada una se moldea a mano, en
+              fibrocemento, una a la vez — se arma el molde, se talla el relieve, se cura al aire
+              durante días y se sella por dentro. Quince formas, hasta tres medidas, y cinco
+              acabados que llevan nombre de un lugar del país: Pavona, Yagual, Jubones, Narrío,
+              Vitrificado.</p>
+            </div>
+            <div class="tiempo">
+              <h3>A dónde vamos</h3>
+              <p>Queremos que una pieza se reconozca a diez metros, sin leer el nombre, por su
+              proporción y su textura. Y que deje de vivir solo en los jardines que diseñamos
+              nosotros: que llegue a terrazas, patios, hoteles y plazas que no son nuestros, y que
+              ahí envejezca bien — que a los diez años se vea mejor que el día que salió del molde.</p>
+            </div>
+          </div>
+          <p class="et" style="margin-top:30px;line-height:2.2">Medidas en centímetros, tolerancia ±1 cm</p>
         </div>
-        <div class="tiempo">
-          <h3>Dónde estamos</h3>
-          <p>El taller está en Guachapala, Azuay, dentro de los viveros. Cada pieza se moldea a mano,
-          una a la vez, en fibrocemento: se arma el molde, se talla el relieve, se cura al aire y se
-          sella por dentro. Quince formas, hasta tres medidas cada una y cinco acabados con nombres
-          de aquí.</p>
+        <div class="foto">
+          <img src="fotos/set-veneza.jpg" alt="Set Veneza: tres piezas de fibrocemento en el taller de Guachapala" width="1200" height="1600" loading="lazy">
+          <span class="pie-foto et">Set Veneza · P · M · G</span>
         </div>
-        <div class="tiempo">
-          <h3>A dónde vamos</h3>
-          <p>Que una pieza se reconozca de lejos, sin leer el nombre, por su forma y su textura. Y
-          que salga del jardín propio: a terrazas, hoteles, plazas y casas que no son nuestras.</p>
-        </div>
-      </div>
-      <p class="et" style="margin-top:30px;line-height:2.2">Medidas en centímetros, tolerancia ±1 cm</p>
+      </section>
     </div>
-    <div class="foto">
-      <img src="fotos/set-veneza.jpg" alt="Set Veneza: tres piezas de fibrocemento en el taller de Guachapala" width="1200" height="1600" loading="lazy">
-      <span class="pie-foto et">Set Veneza · P · M · G</span>
-    </div>
-  </section>
+  </div>
 </div>
 
 <!-- ===== el catálogo ===== -->
@@ -318,6 +346,32 @@ pista.addEventListener('keydown', e => {
 });
 addEventListener('resize', () => centrar(actual, false));
 centrar(0, false);
+
+// El origen se abre y se cierra: con la palabra, con la cruz, con Escape o tocando fuera.
+(function origen() {
+  const velo = document.getElementById('velo-origen');
+  const abrir = document.getElementById('abrir-origen');
+  const cerrar = document.getElementById('cerrar-origen');
+  if (!velo || !abrir) return;
+  let antes = null;
+  const mostrar = () => {
+    antes = document.activeElement;
+    velo.hidden = false;
+    requestAnimationFrame(() => velo.setAttribute('data-abierto', ''));
+    document.body.style.overflow = 'hidden';
+    cerrar.focus();
+  };
+  const ocultar = () => {
+    velo.removeAttribute('data-abierto');
+    document.body.style.overflow = '';
+    setTimeout(() => { velo.hidden = true; }, 500);
+    if (antes) antes.focus();
+  };
+  abrir.addEventListener('click', mostrar);
+  cerrar.addEventListener('click', ocultar);
+  velo.addEventListener('click', e => { if (e.target === velo || e.target.classList.contains('hoja')) ocultar(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !velo.hidden) ocultar(); });
+})();
 
 // La entrada: una sola vez por visitante, y nunca si el sistema pide menos movimiento.
 (function entrada() {

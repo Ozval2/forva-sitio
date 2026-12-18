@@ -12,6 +12,7 @@
 @font-face{font-family:Jost;font-weight:300;font-display:swap;src:url(../fuentes/jost-latin-300-normal.woff2) format('woff2')}
 @font-face{font-family:Jost;font-weight:400;font-display:swap;src:url(../fuentes/jost-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:Mono;font-weight:400;font-display:swap;src:url(../fuentes/ibm-plex-mono-latin-400-normal.woff2) format('woff2')}
+
 </style>
 <style>
 /* Identidad FORVA: la tinta y el hueso de FORA, el rojo del taller, Jost liviana.
@@ -226,14 +227,14 @@ label.f.bad input{border-color:var(--acento)}
 @media (min-width:800px){.two{grid-template-columns:1fr 1fr}}
 
 /* Navegación */
-nav.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:rgba(35,31,32,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--linea);
+nav.menu{position:fixed;left:0;right:0;bottom:0;z-index:6;background:rgba(35,31,32,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--linea);
   padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px));padding-bottom:env(safe-area-inset-bottom,0px)}
-nav.bar .in{max-width:620px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);height:var(--nav-h)}
-nav.bar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--tenue);text-decoration:none;position:relative}
-nav.bar a svg{width:21px;height:21px}
-nav.bar a[aria-current="page"]{color:var(--claro)}
-nav.bar a[aria-current="page"]::before{content:"";position:absolute;top:0;left:34%;right:34%;height:1px;background:var(--acento)}
-nav.bar .badge{position:absolute;top:9px;left:calc(50% + 7px);background:var(--acento);color:var(--fondo);font-size:10px;font-weight:500;letter-spacing:0;border-radius:999px;min-width:17px;height:17px;display:grid;place-items:center;padding:0 4px}
+nav.menu .in{max-width:620px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);height:var(--nav-h)}
+nav.menu a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--tenue);text-decoration:none;position:relative}
+nav.menu a svg{width:21px;height:21px}
+nav.menu a[aria-current="page"]{color:var(--claro)}
+nav.menu a[aria-current="page"]::before{content:"";position:absolute;top:0;left:34%;right:34%;height:1px;background:var(--acento)}
+nav.menu .badge{position:absolute;top:9px;left:calc(50% + 7px);background:var(--acento);color:var(--fondo);font-size:10px;font-weight:500;letter-spacing:0;border-radius:999px;min-width:17px;height:17px;display:grid;place-items:center;padding:0 4px}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 16px);background:var(--claro);color:var(--fondo);padding:11px 18px;border-radius:2px;font-size:14px;z-index:20;max-width:calc(100% - 32px)}
 .loading{display:grid;place-items:center;min-height:50vh;color:var(--tenue);font-size:12px;letter-spacing:.2em;text-transform:uppercase}
 .ar-cart{display:none;position:absolute;left:50%;transform:translateX(-50%);bottom:calc(28px + env(safe-area-inset-bottom,0px));align-items:center;gap:12px;padding:12px 14px 12px 18px;border:1px solid rgba(244,239,228,.3);border-radius:999px;background:rgba(35,31,32,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--claro);font:400 14px/1 var(--f);letter-spacing:.04em;cursor:pointer;white-space:nowrap;z-index:3}
@@ -247,6 +248,22 @@ model-viewer[ar-status="session-started"] .ar-cart,model-viewer[ar-status="objec
 .stock.blk{display:flex}
 .stock.mini{font-size:9.5px;letter-spacing:.08em;margin-top:4px}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+/* El menú vive en la cabecera, en palabras, no en iconos: el sitio es tipográfico. */
+.top{gap:clamp(18px,4vw,54px);flex-wrap:wrap}
+nav.menu{position:static;background:none;border:0;backdrop-filter:none;flex:1 1 auto;z-index:auto}
+nav.menu .in{max-width:none;margin:0;display:flex;gap:clamp(16px,3vw,34px);height:auto;justify-content:flex-start}
+nav.menu a{flex-direction:row;gap:7px;font-family:Mono,monospace;font-size:11px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--tenue);padding:6px 0;border-bottom:1px solid transparent;
+  transition:color .3s,border-color .3s;position:relative}
+nav.menu a:hover{color:var(--claro)}
+nav.menu a[aria-current="page"]{color:var(--claro);border-bottom-color:var(--acento)}
+nav.menu a[aria-current="page"]::before{display:none}
+nav.menu .badge{position:static;display:inline;width:auto;height:auto;min-width:0;margin-left:7px;
+  padding:0;border-radius:0;background:none;color:var(--acento);font-family:Mono,monospace;
+  font-size:11px;font-weight:400;letter-spacing:.1em;line-height:inherit;white-space:nowrap}
+body{padding-block:0 clamp(40px,8vh,90px)}
+.toast{bottom:clamp(20px,5vh,44px)}
+@media (max-width:520px){.top .count{display:none}nav.menu a{font-size:10px;letter-spacing:.14em}}
 </style>
 </head>
 <body>
@@ -254,7 +271,15 @@ model-viewer[ar-status="session-started"] .ar-cart,model-viewer[ar-status="objec
 
 <div class="app">
   <header class="top">
-    <a class="brand" href="../index.html" aria-label="FORVA · el catálogo"><img class="nom" src="../logo-forva.svg" alt="FORVA"><span class="sec">Catálogo</span></a>
+    <a class="brand" href="../index.html" aria-label="FORVA, ir al inicio"><img class="nom" src="../logo-forva.svg" alt="FORVA"></a>
+<nav class="menu" aria-label="Secciones">
+  <div class="in">
+    <a href="#catalogo" data-v="catalogo">Catálogo</a>
+    <a href="#proyecto" data-v="proyecto">Tu espacio<span class="badge" id="navCount" hidden></span></a>
+    <a href="#cotizacion" data-v="cotizacion">Carrito</a>
+    <a href="#taller" data-v="taller" hidden>Taller</a>
+  </div>
+</nav>
     <span class="count mono" id="topCount"></span>
   </header>
 
@@ -423,20 +448,12 @@ model-viewer[ar-status="session-started"] .ar-cart,model-viewer[ar-status="objec
   </section>
 </div>
 
-<nav class="bar" aria-label="Secciones">
-  <div class="in">
-    <a href="#catalogo" data-v="catalogo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 8h12l-1.6 12H7.6z"/><path d="M5 5h14v3H5z"/></svg>Catálogo</a>
-    <a href="#proyecto" data-v="proyecto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 20h18"/><path d="M5 20l1-7h4l1 7"/><path d="M13 20l1-9h5l1 9"/></svg>Tu espacio<span class="badge" id="navCount" hidden></span></a>
-    <a href="#cotizacion" data-v="cotizacion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5h2l2.2 10.2a1 1 0 0 0 1 .8h8.6a1 1 0 0 0 1-.8L20 8H7"/><circle cx="10" cy="19.5" r="1.2"/><circle cx="17" cy="19.5" r="1.2"/></svg>Carrito</a>
-    <a href="#taller" data-v="taller" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 15V4M7 9l5-5 5 5"/><path d="M4 15v5h16v-5"/></svg>Taller</a>
-  </div>
-</nav>
 <div class="toast" id="toast" hidden role="status"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
 <script type="importmap">
-{"imports":{"three":"tres/three.module.js","three/addons/":"tres/addons/"}}
+{"imports":{"three":"./tres/three.module.js","three/addons/":"./tres/addons/"}}
 </script>
 <script type="module">
 import * as THREE from 'three';
@@ -840,11 +857,11 @@ const itemLine=it=>{const m=MODELS[it.m],s=m.sizes[it.s];return `${pieceName(it.
 const VIEWS=['catalogo','configurar','proyecto','cotizacion','taller'];
 // Taller: solo para el equipo (se activa con ?equipo=gua-taller).
 const EQUIPO=(()=>{try{return /[?&]equipo=gua-taller(&|$)/.test(location.search)||localStorage.getItem('guablid-equipo')==='1'}catch(e){return /[?&]equipo=gua-taller(&|$)/.test(location.search)}})();
-if(EQUIPO){const a=document.querySelector('nav.bar a[data-v="taller"]');if(a)a.hidden=false}else document.querySelector('nav.bar .in').style.gridTemplateColumns='repeat(3,1fr)';
+if(EQUIPO){const a=document.querySelector('nav.menu a[data-v="taller"]');if(a)a.hidden=false}else 0;
 function route(){let v=(location.hash||'#catalogo').slice(1);if(!VIEWS.includes(v)||(v==='taller'&&!EQUIPO))v='catalogo';
   VIEWS.forEach(n=>$('#v-'+n).hidden=n!==v);
-  document.querySelectorAll('nav.bar a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===v||(v==='configurar'&&a.dataset.v==='catalogo')));
-  document.querySelectorAll('nav.bar a').forEach(a=>{if(a.hasAttribute('aria-current'))a.setAttribute('aria-current','page')});
+  document.querySelectorAll('nav.menu a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===v||(v==='configurar'&&a.dataset.v==='catalogo')));
+  document.querySelectorAll('nav.menu a').forEach(a=>{if(a.hasAttribute('aria-current'))a.setAttribute('aria-current','page')});
   if(v==='configurar')renderCfg(true);if(v==='proyecto')renderPrj();if(v==='cotizacion'){renderQuote();setTimeout(warmPdf,300)}window.scrollTo(0,0)}
 function counts(){const n=state.qty.reduce((a,b)=>a+b,0);const b=$('#navCount');b.hidden=!state.items.length;b.textContent=n;$('#topCount').textContent=state.items.length?`${n} pieza${n>1?'s':''} en tu espacio`:''}
 

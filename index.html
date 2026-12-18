@@ -84,7 +84,7 @@ body.abriendo .cabecera ~ *{opacity:0;animation:asomar .85s ease 3.75s forwards}
 .hueco{min-width:0}
 .pieza{min-width:0;scroll-snap-align:center;position:relative;display:flex;flex-direction:column;justify-content:flex-end}
 .pieza .marco{width:100%;aspect-ratio:calc(.75 / var(--vis,1));overflow:hidden}
-.pieza model-viewer{width:100%;aspect-ratio:.75;height:auto;display:block;background:transparent;
+.pieza model-viewer{width:100%;aspect-ratio:.75;height:auto;display:block;pointer-events:none;background:transparent;
   --poster-color:transparent;--progress-bar-color:transparent;--progress-bar-height:0}
 .pieza .rotulo{text-align:center;margin-top:10px;opacity:0;transform:translateY(5px);
   transition:opacity .45s ease,transform .45s ease;pointer-events:none}
@@ -302,7 +302,9 @@ function girarCentro() {
 
 function centrar(i, suave = true) {
   actual = Math.max(0, Math.min(figs.length - 1, i));
-  figs[actual].scrollIntoView({ behavior: suave && !quieto ? 'smooth' : 'auto', inline: 'center', block: 'nearest' });
+  const f = figs[actual].getBoundingClientRect(), c = pista.getBoundingClientRect();
+  const corrida = (f.left + f.width / 2) - (c.left + pista.clientWidth / 2);
+  pista.scrollBy({ left: corrida, behavior: suave && !quieto ? 'smooth' : 'auto' });
   pintarMandos();
 }
 
